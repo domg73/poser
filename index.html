@@ -25,8 +25,12 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#1a1d21;font-family:system-ui,sans-serif;color:#e8e8e8}
   #app{position:fixed;inset:0}
   canvas{display:block}
-  #hud{position:fixed;left:12px;top:12px;background:rgba(18,21,26,.92);border:1px solid #2e343c;border-radius:14px;padding:14px 16px;width:250px;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:13px}
+  #hud{position:fixed;left:12px;top:12px;background:rgba(18,21,26,.92);border:1px solid #2e343c;border-radius:14px;padding:10px 12px;width:250px;max-height:calc(100vh - 24px);overflow-y:auto;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:12px}
   #hud h1 .ver{font-size:10px;color:#7f8898;font-weight:500;margin-left:5px}
+  .hud-tabs{display:flex;gap:6px;margin:2px 0 6px;background:#1a1d21;border:1px solid #2e343c;border-radius:8px;padding:3px}
+  .hud-tabs button{flex:1;padding:4px 8px;border-radius:6px;border:1px solid transparent;background:transparent;color:#8b98a9;cursor:pointer;font-size:12px;font-weight:600}
+  .hud-tabs button.active{background:#262b32;border-color:#3a4048;color:#e8e8e8}
+  .hud-tabs button:hover{color:#e8e8e8}
   #hud h1{font-size:15px;margin:0 0 2px;letter-spacing:.02em;color:#e8e8e8;font-weight:650}
   footer#footer{position:fixed;right:12px;bottom:10px;transform:none;background:rgba(18,21,26,.9);border:1px solid #2e343c;border-radius:10px;padding:6px 14px;font-size:11px;color:#8b98a9;display:flex;gap:14px;align-items:center;z-index:10;backdrop-filter:blur(8px);max-width:92vw;flex-wrap:wrap}
   footer#footer a{color:#6ee7ff;text-decoration:none}
@@ -39,15 +43,14 @@
     #hud{position:fixed;top:0;left:0;right:0;bottom:0;max-height:none;border-radius:0;z-index:25;overflow-y:auto}
     #hud-close{display:block}
     footer#footer{left:0;right:0;bottom:0;transform:none;max-width:92vw;border-radius:0;flex-direction:column;gap:2px;align-items:center;padding:4px 8px;font-size:9px}
-    #tip{bottom:44px;max-width:92vw}
     }
-  #hud .sub{font-size:11px;color:#7f8898;margin-bottom:10px}
-  #hud .section{border-top:1px solid #262c33;padding-top:10px;margin-top:10px}
+  #hud .sub{font-size:10px;color:#7f8898;margin-bottom:6px}
+  #hud .section{border-top:1px solid #262c33;padding-top:7px;margin-top:7px}
   #hud .section:first-of-type{border-top:none;margin-top:2px;padding-top:0}
-  #hud h2{font-size:10px;margin:0 0 7px;text-transform:uppercase;letter-spacing:.12em;color:#6b7480;font-weight:700}
-  #hud button{padding:6px 10px;border-radius:8px;border:1px solid #3a4048;background:#262b32;color:#e8e8e8;cursor:pointer;font-size:12px;font-weight:600}
+  #hud h2{font-size:9px;margin:0 0 5px;text-transform:uppercase;letter-spacing:.12em;color:#6b7480;font-weight:700}
+  #hud button{padding:5px 8px;border-radius:8px;border:1px solid #3a4048;background:#262b32;color:#e8e8e8;cursor:pointer;font-size:12px;font-weight:600}
   #hud button:hover{background:#323942;border-color:#4a5560}
-  #hud a.paypal-logo{background:#262b32;border:1px solid #3a4048;border-radius:8px;padding:7px 10px;font-weight:600;font-size:13px}
+  #hud a.paypal-logo{background:#262b32;border:1px solid #3a4048;border-radius:8px;padding:5px 8px;font-weight:600;font-size:12px}
   
   #hud a.paypal-logo:hover{background:#323942;border-color:#4a5560}
   #hud button.active{background:#2c4a5e;border-color:#4da3c4;color:#bfe6ff}
@@ -61,18 +64,21 @@
   #hud label{font-size:10px;color:#7f8898;white-space:nowrap}
 #hud input[type=range]{width:100%;margin:6px 0 0;accent-color:#4da3c4}
 #hud select{background:#1a1f26;border:1px solid #2e343c;border-radius:6px;color:#e8e8e8;font-size:12px;padding:5px 7px;width:100%}
-  #hud .crow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  #hud .crow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
   #hud .crow button{flex:1;text-align:center}
   #hud .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   #chips{display:flex;flex-wrap:wrap;gap:6px}
-  #chips button{border-radius:20px;padding:3px 11px;border-color:#3a4048;background:#262b32;font-size:11px;font-weight:650;color:#c0c7cf}
-  #chips button.active{background:#2c4a5e;border-color:#4da3c4;color:#bfe6ff}
+  .chips button{border-radius:20px;padding:3px 11px;border-color:#3a4048;background:#262b32;font-size:11px;font-weight:650;color:#c0c7cf}
+  .chips button.active{background:#2c4a5e;border-color:#4da3c4;color:#bfe6ff}
   #pose{position:fixed;right:10px;top:10px;width:250px;background:rgba(18,21,26,.92);border:1px solid #2e343c;border-radius:12px;padding:10px 12px;font-size:12px;max-height:62vh;overflow:auto;backdrop-filter:blur(8px)}
   #pose .phead{color:#bfe6ff;font-weight:700}
   #pose .pjoint{color:#c9cfd6;padding-left:10px;font-family:ui-monospace,monospace;font-size:11px}
   #pose > div{margin-top:8px}
   #pose > div:first-child{margin-top:0}
 #tip{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(18,21,26,.85);border:1px solid #2e343c;border-radius:8px;padding:6px 12px;font-size:12px;color:#c9cfd6}
+@media (max-width:640px){
+#tip{bottom:32px;max-width:92vw;font-size:10px;padding:4px 10px;z-index:40}
+}
 </style>
 <script type="importmap">
 {"imports":{
@@ -84,8 +90,13 @@
 <body>
 <button id="btn-hud-toggle" type="button" aria-label="Toggle HUD">☰</button><div id="app"></div>
 <div id="hud">
-  <h1>Poser <span class="ver">v1.0.0</span><button id="hud-close" type="button" aria-label="Close HUD">✕</button></h1>
+  <h1>Poser <span class="ver">v1.0.1</span><button id="hud-close" type="button" aria-label="Close HUD">✕</button></h1>
   <div class="sub">Figure composition</div>
+  <div class="hud-tabs" role="tablist">
+    <button id="tab-person" role="tab" class="active">Person</button>
+    <button id="tab-block" role="tab">Block</button>
+  </div>
+  <div id="tab-person-body">
   <div class="section">
     <h2>Person</h2>
     <div id="chips"></div>
@@ -100,6 +111,23 @@
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Rotation</label><input type="range" id="sl-rot" min="-180" max="180" value="0" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Height</label><input type="range" id="sl-height" min="0.5" max="1.8" step="0.05" value="1.0" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Vertical position</label><input type="range" id="sl-lift" min="-1.5" max="1.5" step="0.05" value="0" style="flex:1"></div>
+  </div>
+  </div>
+  <div id="tab-block-body" style="display:none">
+  <div class="section">
+    <h2>Blocks</h2>
+    <div id="block-chips" class="chips"></div>
+    <div class="crow"><button id="btn-add-block">+ Block</button><button id="btn-del-block" class="danger">Delete block</button></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><select id="sel-block-color" style="flex:1">
+      <option value="red">Red</option><option value="blue">Blue</option><option value="green">Green</option><option value="yellow">Yellow</option><option value="white">White</option>
+    </select></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><label>Rotation</label><input type="range" id="sl-block-rot" min="-180" max="180" value="0" style="flex:1"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label>Width</label><input type="range" id="sl-block-w" min="0.2" max="5" step="0.1" value="1" style="flex:1"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Length</label><input type="range" id="sl-block-d" min="0.2" max="5" step="0.1" value="1" style="flex:1"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Height</label><input type="range" id="sl-block-h" min="0.2" max="5" step="0.1" value="1" style="flex:1"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Vertical position</label><input type="range" id="sl-block-lift" min="-1.5" max="1.5" step="0.05" value="0" style="flex:1"></div>
+    <input type="text" id="sl-block-label" placeholder="Label" maxlength="40" style="width:100%;box-sizing:border-box;margin-top:4px;background:#1a1d21;border:1px solid #3a4048;color:#e8e8e8;border-radius:6px;padding:5px 8px;font-size:11px">
+  </div>
   </div>
   <div class="section">
     <h2>Camera</h2>
@@ -136,11 +164,11 @@
     </div>
     <div class="crow"><button id="btn-export" class="active">Export PNG</button>
       <button id="btn-export-json">Export JSON</button>
-      <button id="btn-import-json">Import JSON</button>
-      <button id="btn-clear-saved">Clear saved scene</button></div>
+      <button id="btn-import-json">Import JSON</button></div>
+    <div class="crow" style="margin-top:6px"><button id="btn-clear-saved" style="width:100%">Clear saved scene</button></div>
     <input type="file" id="input-import" accept=".json" hidden>
-    <a class="paypal-logo" href="https://paypal.me/domg73" target="_blank" rel="noopener" title="Buy me a coffee" style="display:flex;align-items:center;justify-content:center;margin-top:10px">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1em" height="1em" viewBox="0 0 124 33" style="width:120px;height:32px;display:block" aria-hidden="true" focusable="false">
+    <a class="paypal-logo" href="https://paypal.me/domg73" target="_blank" rel="noopener" title="Buy me a coffee" style="display:flex;align-items:center;justify-content:center;margin-top:6px">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1em" height="1em" viewBox="0 0 124 33" style="width:90px;height:24px;display:block" aria-hidden="true" focusable="false">
 <path fill="#253B80" d="M46.211,6.749h-6.839c-0.468,0-0.866,0.34-0.939,0.802l-2.766,17.537c-0.055,0.346,0.213,0.658,0.564,0.658
 	h3.265c0.468,0,0.866-0.34,0.939-0.803l0.746-4.73c0.072-0.463,0.471-0.803,0.938-0.803h2.165c4.505,0,7.105-2.18,7.784-6.5
 	c0.306-1.89,0.013-3.375-0.872-4.415C50.224,7.353,48.5,6.749,46.211,6.749z M47,13.154c-0.374,2.454-2.249,2.454-4.062,2.454
@@ -283,6 +311,11 @@ function limb(len, r){
 function sphere(r, mat){ return new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat || JOINT_MAT); }
 
 let puppetId = 0;
+let blockId = 0;
+const blocks = [];
+const blockColors = { red:0xd9534f, blue:0x3b82f6, green:0x4ade80, yellow:0xf5c518, white:0xe8e8e8 };
+let activeBlock = null;
+
 const puppets = [];
 const state = { active: null, bg: 'dark', invert: false };
 
@@ -409,6 +442,7 @@ function updateMarker(p){
 }
 
 function refreshRings(){
+  for (const b of blocks){ if (b.ring) b.ring.visible = (b === activeBlock); if (b.grip) b.grip.visible = (b === activeBlock); }
   for (const p of puppets){
     const sel = p === state.active;
     if (p.ring) p.ring.visible = sel;
@@ -431,6 +465,7 @@ function poseSummary(){
     if (nz.length === 0) { lines.push('<div class="pjoint">neutral</div>'); }
     else for (const [k,v] of nz) lines.push(`<div class="pjoint">${k}: x ${v[0].toFixed(2)}  y ${v[1].toFixed(2)}  z ${v[2].toFixed(2)}</div>`);
   }
+  for (const b of blocks) lines.push(`<span class="phead">B${b.id} · ${b.label || 'block'}</span><div class="pjoint">${b.w.toFixed(2)}×${b.h.toFixed(2)}×${b.d.toFixed(2)}  ${b.color}<br>pos ${b.pos.x.toFixed(2)}, ${b.pos.y.toFixed(2)}</div>`);
   return lines.join('');
 }
 
@@ -442,10 +477,14 @@ function removePuppetRaw(p){
 }
 function importJsonText(text){
   const data = JSON.parse(text);
-  if (!Array.isArray(data) || data.length === 0) throw new Error('invalid scene json');
+  let pd, bl;
+  if (Array.isArray(data)) { pd = data; bl = []; }
+  else { pd = Array.isArray(data && data.puppets) ? data.puppets : []; bl = Array.isArray(data && data.blocks) ? data.blocks : []; }
+  if (!pd.length && !bl.length) throw new Error('invalid scene json');
+  while (blocks.length) removeBlockRaw(blocks[0]);
   while (puppets.length) removePuppetRaw(puppets[0]);
-  puppetId = 0;
-  for (const item of data){
+  puppetId = 0; blockId = 0;
+  for (const item of pd){
     const np = makePuppet(); puppets.push(np);
     np.orientation = item.orientation || 'stand';
     np.rotY = +item.rotY || 0; np.height = +item.height || 1; np.lift = +item.lift || 0;
@@ -453,7 +492,14 @@ function importJsonText(text){
     if (item.pose) for (const k in np.pose){ if (item.pose[k]) np.pose[k] = [+item.pose[k][0], +item.pose[k][1], +item.pose[k][2]]; }
     applyPose(np); rootSetPos(np); makeRing(np);
   }
-  select(puppets[0]); syncAll();
+  for (const item of bl){
+    const b = makeBlock(item.color || 'red', item.w, item.h, item.d, item.label || '');
+    b.pos.set(+(item.pos && item.pos[0]) || 0, +(item.pos && item.pos[1]) || 0);
+    b.rotY = +item.rotY || 0; b.lift = +item.lift || 0;
+    applyBlock(b); blocks.push(b);
+  }
+  activeBlock = blocks[0] || null;
+  select(puppets[0] || null); syncAll();
 }
 document.getElementById('btn-export-json').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(exportJson(), null, 2)], { type: 'application/json' });
@@ -471,10 +517,65 @@ document.getElementById('input-import').addEventListener('change', (e) => {
 });
 
 function exportJson(){
-  return puppets.map(p => ({
-    id: p.id, orientation: p.orientation, rotY: +p.rotY.toFixed(3), height: +p.height.toFixed(2), lift: +p.lift.toFixed(2), pos: [+p.pos.x.toFixed(3), +p.pos.y.toFixed(3)],
-    pose: Object.fromEntries(Object.entries(p.pose).map(([k, v]) => [k, v.map(x => +x.toFixed(3))]))
-  }));
+  return {
+    puppets: puppets.map(p => ({
+      id: p.id, orientation: p.orientation, rotY: +p.rotY.toFixed(3), height: +p.height.toFixed(2), lift: +p.lift.toFixed(2), pos: [+p.pos.x.toFixed(3), +p.pos.y.toFixed(3)],
+      pose: Object.fromEntries(Object.entries(p.pose).map(([k, v]) => [k, v.map(x => +x.toFixed(3))]))
+    })),
+    blocks: blocks.map(b => ({
+      id: b.id, color: b.color, w: +b.w.toFixed(2), h: +b.h.toFixed(2), d: +b.d.toFixed(2), label: b.label || '', pos: [+b.pos.x.toFixed(2), +b.pos.y.toFixed(2)], rotY: +b.rotY.toFixed(3), lift: +b.lift.toFixed(2)
+    }))
+  };
+}
+
+function setTab(name){
+  const person = name === 'person';
+  document.getElementById('tab-person').classList.toggle('active', person);
+  document.getElementById('tab-block').classList.toggle('active', !person);
+  document.getElementById('tab-person-body').style.display = person ? '' : 'none';
+  document.getElementById('tab-block-body').style.display = person ? 'none' : '';
+}
+document.getElementById('tab-person').addEventListener('click', () => setTab('person'));
+document.getElementById('tab-block').addEventListener('click', () => setTab('block'));
+function makeBlock(color, w, h, d, label){
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshStandardMaterial({ color: blockColors[color] || 0xffffff, roughness: .35 }));
+  const grip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffcf4d }));
+  grip.userData = { block: null, isGrip: true };
+  const b = { id: ++blockId, color, w: +w || 1, h: +h || 1, d: +d || 1, label: label || '', pos: new THREE.Vector2(0,0), rotY: 0, lift: 0, mesh: null, grip: null, ring: null };
+  b.mesh = mesh; b.grip = grip; grip.userData.block = b;
+  scene.add(mesh); scene.add(grip); makeBlockRing(b); applyBlock(b);
+  return b;
+}
+function makeBlockRing(b){
+  const r = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.13, 40), new THREE.MeshBasicMaterial({ color: 0xffd54a, side: THREE.DoubleSide }));
+  r.rotation.x = -Math.PI/2;
+  r.position.set(b.pos.x, FLOOR + 0.02, b.pos.y);
+  r.userData = { block: b, isRing: true };
+  scene.add(r); b.ring = r;
+}
+function applyBlock(b){
+  b.mesh.scale.set(b.w, b.h, b.d);
+  b.mesh.position.set(b.pos.x, FLOOR + b.lift + b.h / 2, b.pos.y);
+  b.mesh.rotation.y = b.rotY;
+  if (b.ring){
+    b.ring.scale.setScalar(Math.max(b.w, b.d) / 2 + 0.25);
+    b.ring.position.set(b.pos.x, FLOOR + 0.02, b.pos.y);
+  }
+  if (b.grip) b.grip.position.set(b.pos.x, FLOOR + b.lift + b.h + 0.16, b.pos.y);
+}
+function removeBlockRaw(b){
+  if (!b) return;
+  scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh.material.dispose();
+  if (b.ring) scene.remove(b.ring);
+  if (b.grip) scene.remove(b.grip);
+  const i = blocks.indexOf(b); if (i >= 0) blocks.splice(i, 1);
+  if (activeBlock === b) activeBlock = blocks[blocks.length - 1] || null;
+}
+function addBlock(){
+  const n = blocks.length;
+  const b = makeBlock('red', 1, 1, 1, '');
+  b.pos.set(n * 1.15 - 0.4, 1.2);
+  applyBlock(b); blocks.push(b); activeBlock = b; syncAll();
 }
 
 function addPuppet(){
@@ -519,7 +620,43 @@ function hitBody(e){
   return null;
 }
 
-let poseDrag = null, moveDrag = null;
+function hitPuppetRing(e){
+  setPointer(e); ray.setFromCamera(pointer, camera);
+  for (const p of puppets){
+    if (!p.ring || !p.ring.visible) continue;
+    const h = ray.intersectObject(p.ring, false)[0];
+    if (h) return { puppet: p, point: h.point };
+  }
+  return null;
+}
+function hitBlockGrip(e){
+  setPointer(e); ray.setFromCamera(pointer, camera);
+  for (const b of blocks){
+    if (!b.grip) continue;
+    const h = ray.intersectObject(b.grip, false)[0];
+    if (h) return { block: b, point: h.point };
+  }
+  return null;
+}
+function hitBlockRing(e){
+  setPointer(e); ray.setFromCamera(pointer, camera);
+  for (const b of blocks){
+    if (!b.ring) continue;
+    const h = ray.intersectObject(b.ring, false)[0];
+    if (h) return { block: b, point: h.point };
+  }
+  return null;
+}
+function hitBlockBody(e){
+  setPointer(e); ray.setFromCamera(pointer, camera);
+  for (const b of blocks){
+    const h = ray.intersectObject(b.mesh, false)[0];
+    if (h) return { block: b, point: h.point };
+  }
+  return null;
+}
+let poseDrag = null, moveDrag = null, rotDrag = null, liftDrag = null;
+
 document.addEventListener('pointerdown', (e)=>{
   const h = hitHandle(e);
   if (h){
@@ -531,6 +668,50 @@ document.addEventListener('pointerdown', (e)=>{
                  rx0: p.joints[h.object.userData.joint].rotation.x,
                  ry0: p.joints[h.object.userData.joint].rotation.y,
                  rz0: p.joints[h.object.userData.joint].rotation.z };
+    return;
+  }
+  const gg = hitBlockGrip(e);
+  if (gg){
+    e.stopPropagation(); e.preventDefault();
+    controls.enabled = false;
+    const b = gg.block;
+    activeBlock = b; select(null);
+    liftDrag = { block: b, y0: e.clientY, l0: b.lift };
+    return;
+  }
+  const pr = hitPuppetRing(e);
+  if (pr){
+    e.stopPropagation(); e.preventDefault();
+    controls.enabled = false;
+    const p = pr.puppet;
+    select(p); setTab('person');
+    rotDrag = { puppet: p, x0: e.clientX, r0: p.rotY };
+    return;
+  }
+  const br = hitBlockRing(e);
+  if (br){
+    e.stopPropagation(); e.preventDefault();
+    controls.enabled = false;
+    const b = br.block;
+    activeBlock = b; select(null);
+    setTab('block');
+    rotDrag = { block: b, x0: e.clientX, r0: b.rotY };
+    return;
+  }
+  const bb = hitBlockBody(e);
+  if (bb){
+    e.stopPropagation(); e.preventDefault();
+    controls.enabled = false;
+    const b = bb.block;
+    activeBlock = b; select(null);
+    setTab('block');
+    const camRight = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+    const camFwd = new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+    const fwdGround = new THREE.Vector3(camFwd.x, 0, camFwd.z).normalize();
+    const rightGround = new THREE.Vector3(camRight.x, 0, camRight.z).normalize();
+    const d = camera.position.distanceTo(bb.point);
+    const wpp = (2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov/2))) / renderer.domElement.clientHeight;
+    moveDrag = { block: b, sx: b.pos.x, sz: b.pos.y, wpp, fwdGround, rightGround, y0: e.clientY, x0: e.clientX };
     return;
   }
   const bh = hitBody(e);
@@ -563,21 +744,41 @@ document.addEventListener('pointermove', (e)=>{
     applyPose(p); syncAll();
     return;
   }
+  if (liftDrag){
+    const d = (liftDrag.y0 - e.clientY) * 0.008;
+    liftDrag.block.lift = THREE.MathUtils.clamp(liftDrag.l0 + d, -0.5, 1.5);
+    applyBlock(liftDrag.block); syncAll();
+    return;
+  }
+  if (rotDrag){
+    const d = (e.clientX - rotDrag.x0) * 0.013;
+    if (rotDrag.puppet){ rotDrag.puppet.rotY = rotDrag.r0 + d; rootSetPos(rotDrag.puppet); }
+    else { rotDrag.block.rotY = rotDrag.r0 + d; applyBlock(rotDrag.block); }
+    syncAll();
+    return;
+  }
   if (moveDrag){
     const m = moveDrag;
     const dxPx = e.clientX - m.x0;
     const dyPx = e.clientY - m.y0;
     const dRight = m.rightGround.clone().multiplyScalar(dxPx * m.wpp);
     const dFwd = m.fwdGround.clone().multiplyScalar(-dyPx * m.wpp);
-    const p = m.puppet;
-    p.pos.x = THREE.MathUtils.clamp(m.sx + dRight.x + dFwd.x, -2.4, 2.4);
-    p.pos.y = THREE.MathUtils.clamp(m.sz + dRight.z + dFwd.z, -2.4, 2.4);
-    rootSetPos(p); syncAll();
+    if (m.block){
+      const b = m.block;
+      b.pos.x = THREE.MathUtils.clamp(m.sx + dRight.x + dFwd.x, -2.4, 2.4);
+      b.pos.y = THREE.MathUtils.clamp(m.sz + dRight.z + dFwd.z, -2.4, 2.4);
+      applyBlock(b); syncAll();
+    } else {
+      const p = m.puppet;
+      p.pos.x = THREE.MathUtils.clamp(m.sx + dRight.x + dFwd.x, -2.4, 2.4);
+      p.pos.y = THREE.MathUtils.clamp(m.sz + dRight.z + dFwd.z, -2.4, 2.4);
+      rootSetPos(p); syncAll();
+    }
   }
 });
 
 function endInteract(){
-  poseDrag = null; moveDrag = null;
+  poseDrag = null; moveDrag = null; rotDrag = null; liftDrag = null;
   controls.enabled = true;
   document.body.style.cursor = '';
 }
@@ -659,6 +860,7 @@ document.getElementById('btn-export').addEventListener('click', () => {
   const w = Math.round(Math.sqrt(mp * 1e6 * r) / 2) * 2;
   const h = Math.round(w / r / 2) * 2;
   for (const p of puppets){ p.ring && (p.ring.visible = false); p.marker && (p.marker.visible = false); }
+  for (const b of blocks){ if (b.ring) b.ring.visible = false; if (b.grip) b.grip.visible = false; }
   for (const p of puppets) for (const hd of p.handles){
     hd.visible = hd.userData.joint !== 'hip';
     hd.material.color.set(0x6b7480);
@@ -677,6 +879,42 @@ function syncHumanSliders(){
   document.getElementById('sl-height').value = p.height;
   document.getElementById('sl-lift').value = p.lift;
 }
+function syncBlockChips(){
+  const chips = document.getElementById('block-chips'); chips.innerHTML = '';
+  for (const b of blocks){
+    const c = document.createElement('button');
+    c.textContent = 'B' + b.id;
+    if (b === activeBlock) c.className = 'active';
+    c.addEventListener('click', () => { activeBlock = b; syncAll(); });
+    chips.appendChild(c);
+  }
+  const b = activeBlock;
+  document.getElementById('sel-block-color').value = b ? b.color : 'red';
+  document.getElementById('sl-block-w').value = b ? b.w : 1;
+  document.getElementById('sl-block-d').value = b ? b.d : 1;
+  document.getElementById('sl-block-label').value = b ? b.label : '';
+  document.getElementById('sl-block-rot').value = b ? Math.round(THREE.MathUtils.radToDeg(b.rotY)) : 0;
+  document.getElementById('sl-block-h').value = b ? b.h : 1;
+  document.getElementById('sl-block-lift').value = b ? b.lift : 0;
+}
+document.getElementById('btn-add-block').addEventListener('click', addBlock);
+document.getElementById('btn-del-block').addEventListener('click', () => {
+  const b = activeBlock || blocks[blocks.length - 1];
+  if (!b) return;
+  removeBlockRaw(b); syncAll();
+});
+document.getElementById('sel-block-color').addEventListener('input', e => {
+  if (!activeBlock) return;
+  activeBlock.color = e.target.value;
+  activeBlock.mesh.material.color.set(blockColors[e.target.value]);
+  syncAll();
+});
+document.getElementById('sl-block-w').addEventListener('input', e => { if (!activeBlock) return; activeBlock.w = Math.max(0.1, parseFloat(e.target.value) || 1); applyBlock(activeBlock); syncAll(); });
+document.getElementById('sl-block-d').addEventListener('input', e => { if (!activeBlock) return; activeBlock.d = Math.max(0.1, parseFloat(e.target.value) || 1); applyBlock(activeBlock); syncAll(); });
+document.getElementById('sl-block-label').addEventListener('input', e => { if (!activeBlock) return; activeBlock.label = e.target.value; syncAll(); });
+document.getElementById('sl-block-rot').addEventListener('input', e => { if (!activeBlock) return; activeBlock.rotY = THREE.MathUtils.degToRad(parseFloat(e.target.value)); applyBlock(activeBlock); syncAll(); });
+document.getElementById('sl-block-h').addEventListener('input', e => { if (!activeBlock) return; activeBlock.h = Math.max(0.1, parseFloat(e.target.value) || 1); applyBlock(activeBlock); syncAll(); });
+document.getElementById('sl-block-lift').addEventListener('input', e => { if (!activeBlock) return; activeBlock.lift = Math.max(-0.5, Math.min(1.5, parseFloat(e.target.value) || 0)); applyBlock(activeBlock); syncAll(); });
 document.getElementById('sl-rot').addEventListener('input', (e) => {
   if (!state.active) return;
   state.active.rotY = THREE.MathUtils.degToRad(parseFloat(e.target.value));
@@ -701,17 +939,20 @@ function saveScene(){
     const el = parseFloat(document.getElementById('sl-el').value);
     const dist = parseFloat(document.getElementById('sl-dist').value);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      puppets: exportJson(),
+      puppets: exportJson().puppets,
+      blocks: exportJson().blocks,
       camera: { az, el, dist },
       autoRotate: controls.autoRotate,
       grid: grid.visible,
-      bg: state.bg
+      bg: state.bg,
+      export: { ratio: document.getElementById('sel-ratio').value, mp: document.getElementById('sl-mp').value }
     }));
   } catch (e) {}
 }
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveScene, 300); }
 function syncAll(){
   refreshRings(); syncHumanSliders();
+  syncBlockChips();
   document.getElementById('tip').textContent = state.active ? ('Person ' + state.active.id + ' active') : 'No person';
   const chips = document.getElementById('chips');
   chips.innerHTML = '';
@@ -730,6 +971,8 @@ function syncAll(){
 function select(p){ state.active = p; syncAll(); }
 
 function resetAll(){
+  while (blocks.length) removeBlockRaw(blocks[0]);
+  activeBlock = null;
   while (puppets.length > 1){
     const p = puppets[puppets.length - 1];
     scene.remove(p.root);
@@ -751,6 +994,8 @@ function resetAll(){
   select(puppets[0]); syncAll();
 }
 document.getElementById('btn-reset-all').addEventListener('click', resetAll);
+document.getElementById('sel-ratio').addEventListener('change', scheduleSave);
+document.getElementById('sl-mp').addEventListener('input', scheduleSave);
 document.getElementById('btn-clear-saved').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEY); resetAll(); });
 
 function loadInitialScene(){
@@ -759,7 +1004,11 @@ function loadInitialScene(){
     if (!raw) return false;
     const st = JSON.parse(raw);
     if (!st || !Array.isArray(st.puppets) || !st.puppets.length) return false;
-    importJsonText(JSON.stringify(st.puppets));
+    importJsonText(JSON.stringify(st));
+    if (st.export){
+      if (st.export.ratio) document.getElementById('sel-ratio').value = st.export.ratio;
+      if (st.export.mp) document.getElementById('sl-mp').value = st.export.mp;
+    }
     if (st.camera){
       document.getElementById('sl-az').value = st.camera.az;
       document.getElementById('sl-el').value = st.camera.el;

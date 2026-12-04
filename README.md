@@ -17,11 +17,12 @@ Try it: https://domg73.github.io/poser
 
 - 3D preview of stylized figures on a grid
 - Pose each figure (stand / supine / prone, joint poses, rotation, height, vertical position)
+- Add cuboid blocks (color, width, length, height, rotation, vertical position, label) as composition placeholders
 - Compose multiple figures side by side
 - Control the camera (azimuth / elevation / distance, presets Front / Top / default)
 - Set the scene (background, grid, spin)
 - Export a reference image (PNG) at a chosen aspect ratio and megapixel level,
-  or export/import the full scene as JSON
+  or export/import the full scene (figures, blocks, camera, background, grid, spin, export settings) as JSON
 
 ## HUD
 
@@ -39,6 +40,16 @@ Try it: https://domg73.github.io/poser
 - **Vertical position** — lift/position of the active figure (−1.5…1.5).
 
 Direct manipulation in the viewport: drag the body to move the figure, drag a body ring to move it in the depth plane, drag a limb/joint hoop to pose it, and camera orbit via the scene.
+
+### Blocks
+- **Chips** — quick switch between blocks (active block highlighted).
+- **+ Block / Delete block** — add a block / remove the active block.
+- **Color** — red / blue / green / yellow / white.
+- **Rotation / Width / Length / Height** — yaw and block dimensions.
+- **Vertical position** — lift the block (−1.5…1.5).
+- **Label** — optional name (e.g. "red car").
+
+Direct manipulation in the viewport: drag the block body to move it across the floor, drag the yellow ring to rotate it, drag the yellow handle to raise/lower it.
 
 ### Camera
 - **Azimuth** / **Elevation** / **Distance** — orbit parameters of the active camera.
@@ -66,6 +77,7 @@ The scene is automatically saved to localStorage and restored on reload.
 - Drag the figure body to move it across the floor.
 - Drag the body ring/feet marker to move it into the back/front plane.
 - Drag a joint hoop to pose (rotate) the corresponding limb.
+- Drag a figure ring to rotate it; drag a block body to move it, a yellow ring to rotate it, a yellow handle to raise/lower it.
 - Wheel / right-mouse / two-finger — camera orbit, pan and zoom (standard OrbitControls).
 
 ## Notes
