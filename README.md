@@ -11,6 +11,8 @@ or a scene file (JSON).
 Standalone single-file app — no build, no dependencies beyond a local browser
 and the Three.js CDN.
 
+Try it: https://domg73.github.io/poser
+
 ## What it is
 
 - 3D preview of stylized figures on a grid
