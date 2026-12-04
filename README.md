@@ -1,0 +1,82 @@
+# Poser
+
+<a href="video/demo.mp4">video/demo.mp4</a>
+
+<video controls src="video/demo.mp4"></video>
+
+A minimal, self-contained pose-composition tool for figures. Intended to build
+composition references for image and video generation in ComfyUI (or similar
+pipelines): arrange one or more stylized figures in a scene, set camera,
+background, aspect ratio and resolution — then export a reference image (PNG)
+or a scene file (JSON).
+
+Standalone single-file app — no build, no dependencies beyond a local browser
+and the Three.js CDN.
+
+## What it is
+
+- 3D preview of stylized figures on a grid
+- Pose each figure (stand / supine / prone, joint poses, rotation, height, vertical position)
+- Compose multiple figures side by side
+- Control the camera (azimuth / elevation / distance, presets Front / Top / default)
+- Set the scene (background, grid, spin)
+- Export a reference image (PNG) at a chosen aspect ratio and megapixel level,
+  or export/import the full scene as JSON
+
+## HUD
+
+### Person
+- **Chips** — quick switch between figures (active figure highlighted).
+- **+ Person** — add a figure to the scene.
+- **Delete** — remove the active figure (kept minimum: one).
+
+### Orientation
+- **Stand / Supine / Prone** — switch the active figure between standing upright and lying supine/prone.
+- **↺ Reset pose** — reset the active figure's pose (joints, rotation, height, vertical position).
+- **Invert motion** — reverse drag / slider directions (arm up vs down, leg up vs down).
+- **Rotation** — yaw of the active figure (−180…180°).
+- **Height** — height of the active figure (0.5…1.8).
+- **Vertical position** — lift/position of the active figure (−1.5…1.5).
+
+Direct manipulation in the viewport: drag the body to move the figure, drag a body ring to move it in the depth plane, drag a limb/joint hoop to pose it, and camera orbit via the scene.
+
+### Camera
+- **Azimuth** / **Elevation** / **Distance** — orbit parameters of the active camera.
+- **Front / Top** — camera presets (front view, top-down view).
+- **↺ Reset camera** — return to the default camera.
+
+### Scene
+- **Background** — dark / light / transparent.
+- **Grid** — toggle the floor grid.
+- **Spin** — toggle auto-rotation of the camera.
+- **↺ Reset scene** — reset all figures, camera, background, grid and spin to defaults.
+
+### Export
+- **Aspect ratio** — 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9.
+- **MP** — output resolution in megapixels (0.5…24).
+- **Export PNG** — download a reference image of the scene (transparent background included).
+- **Export JSON** — download the full scene (figures, camera, background, grid, spin).
+- **Import JSON** — restore a scene file.
+- **Clear saved scene** — remove the locally saved scene (localStorage) and reset everything.
+
+The scene is automatically saved to localStorage and restored on reload.
+
+## Controls in the viewport
+
+- Drag the figure body to move it across the floor.
+- Drag the body ring/feet marker to move it into the back/front plane.
+- Drag a joint hoop to pose (rotate) the corresponding limb.
+- Wheel / right-mouse / two-finger — camera orbit, pan and zoom (standard OrbitControls).
+
+## Notes
+
+- Figures are stylized markers, not photoreal geometry — use the export as a composition reference.
+- The tool does not generate imagery itself; it produces references that downstream tools (e.g. ComfyUI) can consume.
+
+## Copyright
+
+© 2026 Domenico Giuffrida (domg73)
+
+## License
+
+MIT
