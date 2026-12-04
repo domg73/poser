@@ -1,8 +1,6 @@
 # Poser
 
-<a href="video/demo.mp4">video/demo.mp4</a>
-
-<video controls src="video/demo.mp4"></video>
+https://github.com/user-attachments/assets/1582b812-e429-464a-a0ce-68858dad4da0
 
 A minimal, self-contained pose-composition tool for figures. Intended to build
 composition references for image and video generation in ComfyUI (or similar
