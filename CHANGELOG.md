@@ -29,3 +29,4 @@ All notable changes to Poser, relative to the previous single-file release.
 - Geometry leak when removing puppets/blocks
 - Puppet hit-testing now distance-aware (clicks no longer pick the wrong figure)
 - `preserveDrawingBuffer` so PNG / depth / normal exports capture the frame correctly
+- Auto-update could reload in a loop when a stale copy was served from cache: remote extraction now uses the same parser as the live DOM, the reload navigation is cache-busted, and reloads are capped (3 per 15 min) as a loop breaker

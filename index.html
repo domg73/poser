@@ -1625,8 +1625,18 @@ loop();
   const modEl = document.querySelector('script[type="module"]');
   if (!modEl || location.protocol === 'file:') return;
   const hashStr = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h; };
-  let knownHash = hashStr(modEl.textContent);
+  const norm = (s) => s.replace(/\r\n/g, '\n');
+  let knownHash = hashStr(norm(modEl.textContent));
   let checking = false;
+  // loop breaker: if the environment keeps mismatching (stale cache, proxies), stop refreshing
+  const RL_KEY = 'poser-autoupdate-reloads';
+  let recent = 0;
+  try {
+    const rec = JSON.parse(sessionStorage.getItem(RL_KEY) || 'null');
+    if (rec && Date.now() - rec.t0 < 15 * 60 * 1000) recent = rec.n || 0;
+    if (!rec || Date.now() - rec.t0 >= 15 * 60 * 1000) sessionStorage.setItem(RL_KEY, JSON.stringify({ t0: Date.now(), n: 0 }));
+  } catch (e) { /* private mode etc.: no breaker */ }
+  if (recent >= 3) return;
   async function check(){
     if (checking || document.visibilityState === 'hidden') return;
     checking = true;
@@ -1634,16 +1644,23 @@ loop();
       const res = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const text = await res.text();
-      const m = text.match(/<script type="module">([\s\S]*?)<\/script>/);
-      if (!m) return;
-      const remoteHash = hashStr(m[1]);
+      // parse with the same engine as the live DOM so extraction can never diverge
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      const remEl = doc.querySelector('script[type="module"]');
+      if (!remEl) return;
+      const remoteHash = hashStr(norm(remEl.textContent));
       if (remoteHash === knownHash) return;
       knownHash = remoteHash; // if the server keeps serving old bytes, don't loop
+      try {
+        const rec = JSON.parse(sessionStorage.getItem(RL_KEY));
+        if (rec) { rec.n = (rec.n || 0) + 1; sessionStorage.setItem(RL_KEY, JSON.stringify(rec)); }
+      } catch (e) { /* ignore */ }
       const t = document.createElement('div');
       t.textContent = 'New version available — reloading…';
       t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22262c;color:#e8e8e8;border:1px solid #3a4150;border-radius:8px;padding:8px 14px;font:12px system-ui,sans-serif;z-index:10000';
       document.body.appendChild(t);
-      setTimeout(() => location.reload(), 800);
+      // cache-busted navigation: a plain reload() can keep serving the stale copy from cache
+      setTimeout(() => { location.href = location.pathname + '?r=' + Date.now(); }, 800);
     } catch (e) { /* offline or blocked: stay on the current version */ }
     finally { checking = false; }
   }
