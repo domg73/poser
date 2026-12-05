@@ -24,14 +24,35 @@
   .lic-foot a:hover{text-decoration:underline}
   html,body{margin:0;height:100%;overflow:hidden;background:#1a1d21;font-family:system-ui,sans-serif;color:#e8e8e8}
   #app{position:fixed;inset:0}
-  canvas{display:block}
-  #hud{position:fixed;left:12px;top:12px;background:rgba(18,21,26,.92);border:1px solid #2e343c;border-radius:14px;padding:10px 12px;width:250px;max-height:calc(100vh - 24px);overflow-y:auto;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:12px}
+  canvas{display:block;position:relative}
+  #hud{position:fixed;left:12px;top:12px;background:rgba(18,21,26,.92);border:1px solid #2e343c;border-radius:14px;padding:10px 12px 0;width:250px;max-height:calc(100vh - 24px);overflow-y:auto;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:12px}
+  /* sticky donate footer: always visible while the HUD scrolls */
+  #hud .donate{position:sticky;bottom:0;z-index:2;margin:8px -12px 0;padding:8px 12px 10px;background:rgba(18,21,26,.96);border-top:1px solid #2e343c;border-radius:0 0 13px 13px}
+  /* themed scrollbar (HUD + pose panel) */
+  #hud,#pose{scrollbar-width:thin;scrollbar-color:#3a4048 transparent}
+  #hud::-webkit-scrollbar,#pose::-webkit-scrollbar{width:8px}
+  #hud::-webkit-scrollbar-track,#pose::-webkit-scrollbar-track{background:transparent;margin:4px 0}
+  #hud::-webkit-scrollbar-thumb,#pose::-webkit-scrollbar-thumb{background:#3a4048;border-radius:4px;border:2px solid rgba(18,21,26,.92)}
+  #hud::-webkit-scrollbar-thumb:hover,#pose::-webkit-scrollbar-thumb:hover{background:#4a5560}
   #hud h1 .ver{font-size:10px;color:#7f8898;font-weight:500;margin-left:5px}
   .hud-tabs{display:flex;gap:6px;margin:2px 0 6px;background:#1a1d21;border:1px solid #2e343c;border-radius:8px;padding:3px}
   .hud-tabs button{flex:1;padding:4px 8px;border-radius:6px;border:1px solid transparent;background:transparent;color:#8b98a9;cursor:pointer;font-size:12px;font-weight:600}
   .hud-tabs button.active{background:#262b32;border-color:#3a4048;color:#e8e8e8}
   .hud-tabs button:hover{color:#e8e8e8}
   #hud h1{font-size:15px;margin:0 0 2px;letter-spacing:.02em;color:#e8e8e8;font-weight:650}
+  /* floating top toolbar: FULL export controls, centered above the viewport, outside the HUD.
+     On mobile the topbar is hidden and the same controls live in the HUD's Export section
+     (a single copy of the DOM is moved by JS on breakpoint change). */
+  #topbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:12;display:flex;padding:3px;max-width:calc(100vw - 560px);min-width:340px;background:rgba(18,21,26,.9);border:1px solid #2e343c;border-radius:10px;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  #topbar #export-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+  #topbar select{width:auto;background:#1a1f26;border:1px solid #2e343c;border-radius:6px;color:#e8e8e8;font-size:11px;padding:4px 7px}
+  #topbar input[type=number]{width:64px;background:#1a1f26;border:1px solid #2e343c;border-radius:6px;color:#e8e8e8;font-size:11px;padding:4px 6px}
+  #topbar button{padding:4px 8px;font-size:11px;font-weight:600;white-space:nowrap;border-radius:8px;border:1px solid #3a4048;background:#262b32;color:#e8e8e8;cursor:pointer}
+  #topbar button:hover{background:#323942;border-color:#4a5560}
+  #topbar button.active{background:#2c4a5e;border-color:#4da3c4;color:#bfe6ff}
+  #topbar button:disabled{opacity:.4;pointer-events:none}
+  /* the HUD's Export section only shows on mobile (controls moved in by JS); hidden on desktop */
+  #hud #sec-export{display:none}
   footer#footer{position:fixed;right:12px;bottom:10px;transform:none;background:rgba(18,21,26,.9);border:1px solid #2e343c;border-radius:10px;padding:6px 14px;font-size:11px;color:#8b98a9;display:flex;gap:14px;align-items:center;z-index:10;backdrop-filter:blur(8px);max-width:92vw;flex-wrap:wrap}
   footer#footer a{color:#6ee7ff;text-decoration:none}
   footer#footer a:hover{text-decoration:underline}
@@ -41,6 +62,9 @@
   #hud-close{display:none;position:absolute;top:8px;right:10px;background:none;border:1px solid #3a4048;border-radius:7px;color:#e8e8e8;font-size:15px;cursor:pointer;width:28px;height:28px;line-height:1}
   @media (max-width:640px){
     #hud{position:fixed;top:0;left:0;right:0;bottom:0;max-height:none;border-radius:0;z-index:25;overflow-y:auto}
+    #hud .donate{border-radius:0}
+    #topbar{display:none}
+    #hud #sec-export{display:block}
     #hud-close{display:block}
     footer#footer{left:0;right:0;bottom:0;transform:none;max-width:92vw;border-radius:0;flex-direction:column;gap:2px;align-items:center;padding:4px 8px;font-size:9px}
     }
@@ -48,6 +72,11 @@
   #hud .section{border-top:1px solid #262c33;padding-top:7px;margin-top:7px}
   #hud .section:first-of-type{border-top:none;margin-top:2px;padding-top:0}
   #hud h2{font-size:9px;margin:0 0 5px;text-transform:uppercase;letter-spacing:.12em;color:#6b7480;font-weight:700}
+  #hud .section h2{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between}
+  #hud .section h2::after{content:'▾';font-size:10px;color:#4a5560}
+  /* !important: content rows use inline display:flex which would beat this rule */
+  #hud .section.collapsed > :not(h2){display:none !important}
+  #hud .section.collapsed h2{margin-bottom:0}
   #hud button{padding:5px 8px;border-radius:8px;border:1px solid #3a4048;background:#262b32;color:#e8e8e8;cursor:pointer;font-size:12px;font-weight:600}
   #hud button:hover{background:#323942;border-color:#4a5560}
   #hud a.paypal-logo{background:#262b32;border:1px solid #3a4048;border-radius:8px;padding:5px 8px;font-weight:600;font-size:12px}
@@ -55,6 +84,7 @@
   #hud a.paypal-logo:hover{background:#323942;border-color:#4a5560}
   #hud button.active{background:#2c4a5e;border-color:#4da3c4;color:#bfe6ff}
   #hud button.danger{background:#3a2a2e;border-color:#5b3a41;color:#ffd1d6}
+  #hud button:disabled{opacity:.4;pointer-events:none}
   #btn-hud-toggle{display:none;position:fixed;top:10px;left:10px;z-index:30;width:40px;height:40px;border-radius:10px;background:rgba(18,21,26,.9);border:1px solid #2e343c;color:#e8e8e8;font-size:18px;cursor:pointer}
   @media (max-width:640px){
     #hud{display:none}
@@ -66,6 +96,9 @@
 #hud select{background:#1a1f26;border:1px solid #2e343c;border-radius:6px;color:#e8e8e8;font-size:12px;padding:5px 7px;width:100%}
   #hud .crow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
   #hud .crow button{flex:1;text-align:center}
+  /* mobile HUD export slot: keep the old vertical layout of the controls */
+  #hud #export-ctrl .crow{align-items:center}
+  #hud #export-ctrl input[type=number]{width:72px;background:#1a1f26;border:1px solid #2e343c;border-radius:6px;color:#e8e8e8}
   #hud .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   #chips{display:flex;flex-wrap:wrap;gap:6px}
   .chips button{border-radius:20px;padding:3px 11px;border-color:#3a4048;background:#262b32;font-size:11px;font-weight:650;color:#c0c7cf}
@@ -76,6 +109,9 @@
   #pose > div{margin-top:8px}
   #pose > div:first-child{margin-top:0}
 #tip{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(18,21,26,.85);border:1px solid #2e343c;border-radius:8px;padding:6px 12px;font-size:12px;color:#c9cfd6}
+/* unified hover tooltip: replaces the native title on EVERY element (stored as data-tip) */
+#ui-tip{position:fixed;z-index:60;max-width:280px;background:rgba(18,21,26,.95);border:1px solid #2e343c;border-radius:8px;padding:6px 10px;font-size:11px;line-height:1.45;color:#c9cfd6;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#ui-tip.on{opacity:1;transform:translateY(0)}
 @media (max-width:640px){
 #tip{bottom:32px;max-width:92vw;font-size:10px;padding:4px 10px;z-index:40}
 }
@@ -90,7 +126,7 @@
 <body>
 <button id="btn-hud-toggle" type="button" aria-label="Toggle HUD">☰</button><div id="app"></div>
 <div id="hud">
-  <h1>Poser <span class="ver">v1.0.1</span><button id="hud-close" type="button" aria-label="Close HUD">✕</button></h1>
+  <h1>Poser <span class="ver">v1.1.0</span><button id="hud-close" type="button" aria-label="Close HUD">✕</button></h1>
   <div class="sub">Figure composition</div>
   <div class="hud-tabs" role="tablist">
     <button id="tab-person" role="tab" class="active">Person</button>
@@ -100,7 +136,8 @@
   <div class="section">
     <h2>Person</h2>
     <div id="chips"></div>
-    <div class="crow"><button id="btn-add">+ Person</button><button id="btn-del" class="danger">Delete</button></div>
+    <div class="crow"><button id="btn-add">+ Person</button><button id="btn-dup">⧉ Duplicate</button></div>
+    <div class="crow"><button id="btn-mirror">⇋ Mirror</button><button id="btn-del" class="danger">Delete</button></div>
   </div>
   <div class="section">
     <h2>Orientation</h2>
@@ -108,9 +145,16 @@
       <button id="btn-stand">Stand</button><button id="btn-supine">Supine</button><button id="btn-prone">Prone</button>
     </div>
     <div class="crow"><button id="btn-reset">↺ Reset pose</button><button id="btn-invert">Invert motion</button></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Pose preset</label><select id="sel-preset" style="flex:1" title="Apply a ready-made pose to the active person"><option value="">— Pose preset —</option></select></div>
+    <div class="crow" style="margin-top:5px"><button id="btn-save-pose" style="flex:1" title="Save the current pose of the active person to your library">💾 Save pose</button><button id="btn-del-pose" style="flex:1" title="Delete the saved pose selected above" disabled>✕ Delete</button></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Rotation</label><input type="range" id="sl-rot" min="-180" max="180" value="0" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Height</label><input type="range" id="sl-height" min="0.5" max="1.8" step="0.05" value="1.0" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:7px"><label>Vertical position</label><input type="range" id="sl-lift" min="-1.5" max="1.5" step="0.05" value="0" style="flex:1"></div>
+  </div>
+  <div class="section">
+    <h2>Joint</h2>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:3px"><label>Joint</label><select id="sel-joint" style="flex:1" title="Choose a joint of the active person"></select></div>
+    <div id="joint-sliders"></div>
   </div>
   </div>
   <div id="tab-block-body" style="display:none">
@@ -134,6 +178,7 @@
     <div style="display:flex;gap:6px;align-items:center;margin-top:3px"><label>Azimuth</label><input type="range" id="sl-az" min="-180" max="180" value="32" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label>Elevation</label><input type="range" id="sl-el" min="5" max="85" value="22" style="flex:1"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label>Distance</label><input type="range" id="sl-dist" min="1.5" max="12" step="0.1" value="4.3" style="flex:1"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label>Field of view</label><input type="range" id="sl-fov" min="20" max="75" step="1" value="38" style="flex:1"><small id="fov-val" style="color:#7f8898;width:34px;text-align:right">38°</small></div>
   </div>
   <div class="section">
     <h2>Scene</h2>
@@ -146,28 +191,22 @@
       <button id="btn-reset-cam">↺ Reset camera</button>
       <button id="btn-reset-all">↺ Reset scene</button>
     </div>
+    <div class="crow" style="margin-top:6px"><button id="btn-undo" disabled>↶ Undo</button><button id="btn-redo" disabled>↷ Redo</button></div>
+    <div class="crow" style="margin-top:6px"><button id="btn-clear-saved" title="Delete the scene auto-saved in this browser and reset the puppets to their initial state. Saved pose presets are not affected.">Clear saved scene</button></div>
   </div>
   <div class="section">
+    <h2>Reference image</h2>
+    <div class="crow"><button id="btn-ref-load">🖼 Load image…</button><button id="btn-ref-remove" class="danger" disabled>Remove</button></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label>Opacity</label><input type="range" id="sl-ref-opacity" min="0" max="100" step="1" value="50" style="flex:1" disabled><small id="ref-opacity-val" style="color:#7f8898;width:34px;text-align:right">50%</small></div>
+    <input type="file" id="file-ref" accept="image/*" style="display:none">
+    <div style="font-size:10px;color:#6b7480;margin-top:5px;line-height:1.5">Semi-transparent backdrop to match poses from a photo. Viewport only — not saved with the scene, not included in exports.</div>
+  </div>
+  <div class="section" id="sec-export">
     <h2>Export</h2>
-    <div class="crow"><select id="sel-ratio">
-      <option value="1">1:1 (Square)</option>
-      <option value="0.6667">2:3 (Portrait Photo)</option>
-      <option value="1.5">3:2 (Photo)</option>
-      <option value="0.75">3:4 (Portrait Standard)</option>
-      <option value="1.3333">4:3 (Standard)</option>
-      <option value="0.5625">9:16 (Portrait Widescreen)</option>
-      <option value="1.7778">16:9 (Widescreen)</option>
-      <option value="2.3333">21:9 (Ultrawide)</option>
-    </select></div>
-    <div style="display:flex;gap:8px;align-items:center;margin:7px 0">
-      <input type="number" id="sl-mp" min="0.5" max="24" step="0.1" value="4" style="width:72px"><small style="color:#7f8898">MP</small>
-    </div>
-    <div class="crow"><button id="btn-export" class="active">Export PNG</button>
-      <button id="btn-export-json">Export JSON</button>
-      <button id="btn-import-json">Import JSON</button></div>
-    <div class="crow" style="margin-top:6px"><button id="btn-clear-saved" style="width:100%">Clear saved scene</button></div>
-    <input type="file" id="input-import" accept=".json" hidden>
-    <a class="paypal-logo" href="https://paypal.me/domg73" target="_blank" rel="noopener" title="Buy me a coffee" style="display:flex;align-items:center;justify-content:center;margin-top:6px">
+    <div id="exp-hud-slot"></div>
+  </div>
+  <div class="donate">
+    <a class="paypal-logo" href="https://paypal.me/domg73" target="_blank" rel="noopener" title="Buy me a coffee" style="display:flex;align-items:center;justify-content:center;margin-top:0">
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1em" height="1em" viewBox="0 0 124 33" style="width:90px;height:24px;display:block" aria-hidden="true" focusable="false">
 <path fill="#253B80" d="M46.211,6.749h-6.839c-0.468,0-0.866,0.34-0.939,0.802l-2.766,17.537c-0.055,0.346,0.213,0.658,0.564,0.658
 	h3.265c0.468,0,0.866-0.34,0.939-0.803l0.746-4.73c0.072-0.463,0.471-0.803,0.938-0.803h2.165c4.505,0,7.105-2.18,7.784-6.5
@@ -222,13 +261,37 @@
 </a>
   </div>
 </div>
-</div>
 
 <div id="pose"></div>
 <div id="tip"></div>
 <footer id="footer"><div>
   <span>© 2026 Domenico Giuffrida (domg73) <span class="dot">·</span> <a href="#" id="lic-open">MIT license</a> <span class="dot">·</span> <a href="https://github.com/domg73/poser" target="_blank" rel="noopener">GitHub</a></span>
 </div></footer>
+<div id="topbar">
+  <div id="export-ctrl">
+    <div class="crow"><select id="sel-ratio" title="Export aspect ratio">
+      <option value="1">1:1 (Square)</option>
+      <option value="0.6667">2:3 (Portrait Photo)</option>
+      <option value="1.5">3:2 (Photo)</option>
+      <option value="0.75">3:4 (Portrait Standard)</option>
+      <option value="1.3333">4:3 (Standard)</option>
+      <option value="0.5625">9:16 (Portrait Widescreen)</option>
+      <option value="1.7778">16:9 (Widescreen)</option>
+      <option value="2.3333">21:9 (Ultrawide)</option>
+    </select></div>
+    <div class="crow"><input type="number" id="sl-mp" min="0.5" max="24" step="0.1" value="4" title="Megapixels"><small style="color:#7f8898">MP</small></div>
+    <div class="crow"><select id="sel-map" title="Export map type">
+      <option value="color">Color (RGB)</option>
+      <option value="depth">Depth map (ControlNet)</option>
+      <option value="normal">Normal map (ControlNet)</option>
+    </select></div>
+    <div class="crow"><button id="btn-export" class="active" title="Export PNG with current ratio &amp; resolution">Export PNG</button>
+      <button id="btn-export-json" title="Download the current scene (puppets, blocks, poses) as a JSON file">Export JSON</button>
+      <button id="btn-import-json" title="Load a scene from a previously exported JSON file (replaces the current one)">Import JSON</button></div>
+
+    <input type="file" id="input-import" accept=".json" hidden>
+  </div>
+</div>
 <div class="lic-overlay" id="lic-overlay" aria-hidden="true">
   <div class="lic-modal" role="dialog" aria-modal="true">
     <div class="lic-head">
@@ -248,9 +311,36 @@
     </div>
   </div>
 </div>
+<script>
+// CDN watchdog: if Three.js can't load (jsdelivr down / offline),
+// show a clear error instead of a blank page.
+(function(){
+  let shown = false;
+  function show(msg){
+    if (shown || window.__poserBooted) return;
+    shown = true;
+    const d = document.createElement('div');
+    d.className = 'poser-error-overlay';
+    d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1a1d21;color:#e8e8e8;font-family:system-ui,sans-serif;z-index:9999;padding:20px;text-align:center';
+    d.innerHTML = '<div style="max-width:440px"><div style="font-size:36px;margin-bottom:12px">⚠️</div>'
+      + '<div style="font-weight:700;font-size:16px;margin-bottom:8px">Poser failed to start</div>'
+      + '<div style="font-size:13px;color:#8b98a9;line-height:1.6">' + msg + '</div>'
+      + '<div style="font-size:12px;color:#6b7480;margin-top:14px">Reload the page once the connection is back.</div></div>';
+    document.body.appendChild(d);
+  }
+  window.addEventListener('error', (e) => {
+    if (e.target && e.target.tagName === 'SCRIPT'){
+      show('Could not load a script — Three.js is served from the jsdelivr CDN. Check your internet connection.');
+    }
+  }, true);
+  setTimeout(() => show('Three.js could not be reached on the jsdelivr CDN. Check your internet connection.'), 10000);
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+window.__poserBooted = true;
+document.querySelectorAll('.poser-error-overlay').forEach((n) => n.remove());
 
 const FLOOR = -1.05;
 const ORTHO = {
@@ -277,7 +367,7 @@ function handleColor(name){
 }
 
 const app = document.getElementById('app');
-const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.setClearColor(0x000000, 0);
@@ -301,6 +391,13 @@ grid.position.y = FLOOR; scene.add(grid);
 const MAT = new THREE.MeshStandardMaterial({ color:0xb8c4d0, roughness:0.55, metalness:0.1 });
 const JOINT_MAT = new THREE.MeshStandardMaterial({ color:0xf2f6fa, roughness:0.35 });
 const BG = { dark: 0x1a1d21, light: 0xe5e8ec, transparent: 0 };
+// ControlNet map materials
+const DEPTH_MAT = new THREE.ShaderMaterial({
+  uniforms: { uNear: { value: 0.1 }, uFar: { value: 10 } },
+  vertexShader: 'varying float vZ; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vZ = -mv.z; gl_Position = projectionMatrix * mv; }',
+  fragmentShader: 'varying float vZ; uniform float uNear; uniform float uFar; void main(){ float d = clamp((vZ - uNear) / (uFar - uNear), 0.0, 1.0); gl_FragColor = vec4(vec3(1.0 - d), 1.0); }'
+});
+const NORMAL_MAT = new THREE.MeshNormalMaterial();
 
 function limb(len, r){
   const g = new THREE.Group();
@@ -369,6 +466,7 @@ function makePuppet(){
     sh_l: armL.sh, el_l: armL.el, sh_r: armR.sh, el_r: armR.el,
     hip_l: legL.hp, knee_l: legL.kn, hip_r: legR.hp, knee_r: legR.kn
   };
+  for (const m of puppet.bodyMeshes) m.userData.puppet = puppet;
 
   function handle(parent, offset, jointName){
     const h = new THREE.Mesh(new THREE.SphereGeometry(jointName === 'hip_l' || jointName === 'hip_r' ? 0.073 : 0.075, 12, 10), new THREE.MeshBasicMaterial({ color: handleColor(jointName) }));
@@ -469,33 +567,69 @@ function poseSummary(){
   return lines.join('');
 }
 
+function disposePuppet(p){
+  p.root.traverse((o) => {
+    if (o.isMesh){
+      o.geometry.dispose();
+      // dispose only per-instance materials (handles/hoop); body uses shared MAT/JOINT_MAT
+      if (o.material && o.material.type === 'MeshBasicMaterial') o.material.dispose();
+    }
+  });
+}
 function removePuppetRaw(p){
+  disposePuppet(p);
   scene.remove(p.root);
-  if (p.ring) scene.remove(p.ring);
-  if (p.marker) scene.remove(p.marker);
-  puppets.splice(puppets.indexOf(p), 1);
+  if (p.ring){ scene.remove(p.ring); p.ring.geometry.dispose(); p.ring.material.dispose(); }
+  if (p.marker){ p.marker.traverse((o) => { if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }); scene.remove(p.marker); }
+  const i = puppets.indexOf(p); if (i >= 0) puppets.splice(i, 1);
+}
+function num(v, def, min, max){
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  if (!Number.isFinite(n)) return def;
+  return THREE.MathUtils.clamp(n, min, max);
+}
+function safePose(raw){
+  const out = {};
+  for (const k in JMAP){
+    const c = JMAP[k];
+    const src = (raw && Array.isArray(raw[k])) ? raw[k] : null;
+    out[k] = [
+      c.x ? THREE.MathUtils.clamp(num(src ? src[0] : 0, 0, c.x.min, c.x.max), c.x.min, c.x.max) : 0,
+      c.y ? THREE.MathUtils.clamp(num(src ? src[1] : 0, 0, c.y.min, c.y.max), c.y.min, c.y.max) : 0,
+      c.z ? THREE.MathUtils.clamp(num(src ? src[2] : 0, 0, c.z.min, c.z.max), c.z.min, c.z.max) : 0
+    ];
+  }
+  return out;
 }
 function importJsonText(text){
   const data = JSON.parse(text);
   let pd, bl;
   if (Array.isArray(data)) { pd = data; bl = []; }
   else { pd = Array.isArray(data && data.puppets) ? data.puppets : []; bl = Array.isArray(data && data.blocks) ? data.blocks : []; }
+  // defensive normalization: drop non-objects, cap counts, clamp every field
+  pd = pd.filter(x => x && typeof x === 'object').slice(0, 24);
+  bl = bl.filter(x => x && typeof x === 'object').slice(0, 40);
   if (!pd.length && !bl.length) throw new Error('invalid scene json');
   while (blocks.length) removeBlockRaw(blocks[0]);
   while (puppets.length) removePuppetRaw(puppets[0]);
   puppetId = 0; blockId = 0;
   for (const item of pd){
     const np = makePuppet(); puppets.push(np);
-    np.orientation = item.orientation || 'stand';
-    np.rotY = +item.rotY || 0; np.height = +item.height || 1; np.lift = +item.lift || 0;
-    np.pos.set(+(item.pos && item.pos[0]) || 0, +(item.pos && item.pos[1]) || 0);
-    if (item.pose) for (const k in np.pose){ if (item.pose[k]) np.pose[k] = [+item.pose[k][0], +item.pose[k][1], +item.pose[k][2]]; }
+    np.orientation = ORTHO[item.orientation] ? item.orientation : 'stand';
+    np.rotY = num(item.rotY, 0, -Math.PI * 4, Math.PI * 4);
+    np.height = num(item.height, 1, 0.5, 1.8);
+    np.lift = num(item.lift, 0, -1.5, 1.5);
+    np.pos.set(num(item.pos && item.pos[0], 0, -2.4, 2.4), num(item.pos && item.pos[1], 0, -2.4, 2.4));
+    np.pose = safePose(item.pose);
     applyPose(np); rootSetPos(np); makeRing(np);
   }
   for (const item of bl){
-    const b = makeBlock(item.color || 'red', item.w, item.h, item.d, item.label || '');
-    b.pos.set(+(item.pos && item.pos[0]) || 0, +(item.pos && item.pos[1]) || 0);
-    b.rotY = +item.rotY || 0; b.lift = +item.lift || 0;
+    const color = blockColors[item.color] ? item.color : 'red';
+    const b = makeBlock(color, num(item.w, 1, 0.2, 5), num(item.h, 1, 0.2, 5), num(item.d, 1, 0.2, 5),
+      typeof item.label === 'string' ? item.label.slice(0, 40) : '');
+    b.pos.set(num(item.pos && item.pos[0], 0, -2.4, 2.4), num(item.pos && item.pos[1], 0, -2.4, 2.4));
+    b.rotY = num(item.rotY, 0, -Math.PI * 4, Math.PI * 4);
+    b.lift = num(item.lift, 0, -0.5, 1.5);
     applyBlock(b); blocks.push(b);
   }
   activeBlock = blocks[0] || null;
@@ -511,7 +645,7 @@ document.getElementById('btn-import-json').addEventListener('click', () => docum
 document.getElementById('input-import').addEventListener('change', (e) => {
   const f = e.target.files[0]; if (!f) return;
   const reader = new FileReader();
-  reader.onload = () => { try { importJsonText(reader.result); } catch (err) { alert('Invalid JSON: ' + err.message); } };
+  reader.onload = () => { try { pushHistory(snapshot()); importJsonText(reader.result); } catch (err) { alert('Invalid JSON: ' + err.message); } };
   reader.readAsText(f);
   e.target.value = '';
 });
@@ -526,6 +660,55 @@ function exportJson(){
       id: b.id, color: b.color, w: +b.w.toFixed(2), h: +b.h.toFixed(2), d: +b.d.toFixed(2), label: b.label || '', pos: [+b.pos.x.toFixed(2), +b.pos.y.toFixed(2)], rotY: +b.rotY.toFixed(3), lift: +b.lift.toFixed(2)
     }))
   };
+}
+
+// ------- undo / redo -------
+const undoStack = [];
+const redoStack = [];
+const HISTORY_MAX = 50;
+function snapshot(){ return JSON.stringify(exportJson()); }
+function pushHistory(snap){
+  if (!snap) return;
+  // never record empty/invalid scenes: undoing into them would throw and stall history
+  let d = null;
+  try { d = JSON.parse(snap); } catch (err) { return; }
+  if (!d || !(Array.isArray(d.puppets) && d.puppets.length || Array.isArray(d.blocks) && d.blocks.length)) return;
+  if (undoStack[undoStack.length - 1] !== snap){
+    undoStack.push(snap);
+    if (undoStack.length > HISTORY_MAX) undoStack.shift();
+  }
+  redoStack.length = 0;
+  updateHistoryButtons();
+}
+function undo(){
+  if (!undoStack.length){ updateHistoryButtons(); return; }
+  redoStack.push(snapshot());
+  importJsonText(undoStack.pop());
+  updateHistoryButtons();
+}
+function redo(){
+  if (!redoStack.length){ updateHistoryButtons(); return; }
+  undoStack.push(snapshot());
+  importJsonText(redoStack.pop());
+  updateHistoryButtons();
+}
+let pendingSnap = null;
+document.getElementById('hud').addEventListener('pointerdown', (e) => {
+  if (e.target.matches('input[type=range],input[type=number],select')) pendingSnap = snapshot();
+}, true);
+document.getElementById('hud').addEventListener('focusin', (e) => {
+  if (e.target.matches('input[type=range],input[type=number],select')) pendingSnap = snapshot();
+});
+document.getElementById('hud').addEventListener('change', (e) => {
+  if (pendingSnap !== null && e.target.matches('input[type=range],input[type=number],select')){
+    if (pendingSnap !== snapshot()) pushHistory(pendingSnap);
+  }
+  pendingSnap = null;
+});
+function updateHistoryButtons(){
+  const u = document.getElementById('btn-undo'), r = document.getElementById('btn-redo');
+  if (u) u.disabled = !undoStack.length;
+  if (r) r.disabled = !redoStack.length;
 }
 
 function setTab(name){
@@ -566,12 +749,13 @@ function applyBlock(b){
 function removeBlockRaw(b){
   if (!b) return;
   scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh.material.dispose();
-  if (b.ring) scene.remove(b.ring);
-  if (b.grip) scene.remove(b.grip);
+  if (b.ring){ scene.remove(b.ring); b.ring.geometry.dispose(); b.ring.material.dispose(); }
+  if (b.grip){ scene.remove(b.grip); b.grip.geometry.dispose(); b.grip.material.dispose(); }
   const i = blocks.indexOf(b); if (i >= 0) blocks.splice(i, 1);
   if (activeBlock === b) activeBlock = blocks[blocks.length - 1] || null;
 }
 function addBlock(){
+  pushHistory(snapshot());
   const n = blocks.length;
   const b = makeBlock('red', 1, 1, 1, '');
   b.pos.set(n * 1.15 - 0.4, 1.2);
@@ -579,6 +763,7 @@ function addBlock(){
 }
 
 function addPuppet(){
+  pushHistory(snapshot());
   const p = makePuppet(); puppets.push(p);
   const n = puppets.length;
   p.pos.set((n - 1) * 1.15 - 0.4, 0);
@@ -586,11 +771,9 @@ function addPuppet(){
 }
 function removePuppet(){
   const p = state.active;
-  if (puppets.length <= 1) return;
-  scene.remove(p.root);
-  if (p.ring) scene.remove(p.ring);
-  if (p.marker) scene.remove(p.marker);
-  puppets.splice(puppets.indexOf(p), 1);
+  if (!p || puppets.length <= 1) return;
+  pushHistory(snapshot());
+  removePuppetRaw(p);
   select(puppets[0]);
 }
 function setOrientation(p, mode){
@@ -599,7 +782,149 @@ function setOrientation(p, mode){
 }
 function resetPose(p){
   for (const k in p.pose) p.pose[k] = [0,0,0];
-  applyPose(p); syncAll();
+  p.lift = 0; // also un-sink: a preset lift (e.g. kneeling) must not stay
+  applyPose(p); rootSetPos(p); syncAll();
+}
+
+// ------- pose presets -------
+// built-ins: joint rotations [x,y,z] in radians (same ranges as JMAP).
+// liftK = root lift per unit height, so the pose plants on the floor.
+const POSE_PRESETS = {
+  neutral:  { label: 'Neutral', pose: {} },
+  sitting:  { label: 'Sitting', liftK: -0.40, pose: {
+    hip_l: [-1.57,0,0], hip_r: [-1.57,0,0], knee_l: [1.57,0,0], knee_r: [1.57,0,0],
+    sh_l: [-0.3,0,-0.15], sh_r: [-0.3,0,0.15], el_l: [-0.9,0,0], el_r: [-0.9,0,0]
+  } },
+  kneeling:{ label: 'Kneeling', liftK: -0.42, pose: {
+    hip_l: [0,0,0], hip_r: [0,0,0], knee_l: [1.57,0,0], knee_r: [1.57,0,0],
+    sh_l: [0.1,0,-0.1], sh_r: [0.1,0,0.1]
+  } },
+  leaning: { label: 'Leaning (wall)', pose: {
+    hip: [-0.1,0,0], hip_l: [-0.15,0,0], hip_r: [-0.15,0,0], knee_l: [0.3,0,0], knee_r: [0.3,0,0],
+    sh_l: [-0.1,0,-0.25], sh_r: [-0.1,0,0.25], el_l: [-0.4,0,0], el_r: [-0.4,0,0]
+  } },
+  walking: { label: 'Walking', pose: {
+    hip_l: [-0.45,0,0], knee_l: [0.25,0,0], hip_r: [0.35,0,0], knee_r: [0.55,0,0],
+    sh_l: [0.35,0,-0.08], sh_r: [-0.35,0,0.08], el_l: [-0.35,0,0], el_r: [-0.5,0,0]
+  } },
+  reaching:{ label: 'Reaching up', pose: {
+    hip: [-0.08,0,0], sh_l: [-2.5,0,-0.2], sh_r: [-2.5,0,0.2], el_l: [-0.2,0,0], el_r: [-0.2,0,0]
+  } }
+};
+const USER_POSES_KEY = 'poser-user-poses-v1';
+let userPoses = {};
+try { userPoses = JSON.parse(localStorage.getItem(USER_POSES_KEY) || '{}') || {}; } catch (e) { userPoses = {}; }
+function persistUserPoses(){ try { localStorage.setItem(USER_POSES_KEY, JSON.stringify(userPoses)); } catch (e) {} }
+function applyPosePreset(p, pose, lift){
+  for (const k in p.pose) p.pose[k] = [0,0,0];
+  for (const k in pose){
+    if (!p.pose[k] || !JMAP[k]) continue;
+    const v = pose[k], c = JMAP[k];
+    p.pose[k] = [
+      c.x ? THREE.MathUtils.clamp(+v[0] || 0, c.x.min, c.x.max) : 0,
+      c.y ? THREE.MathUtils.clamp(+v[1] || 0, c.y.min, c.y.max) : 0,
+      c.z ? THREE.MathUtils.clamp(+v[2] || 0, c.z.min, c.z.max) : 0
+    ];
+  }
+  if (typeof lift === 'number') p.lift = THREE.MathUtils.clamp(lift, -1.5, 1.5);
+  applyPose(p); rootSetPos(p); syncAll();
+}
+function refreshPresetSelect(){
+  const sel = document.getElementById('sel-preset');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— Pose preset —</option>';
+  const g1 = document.createElement('optgroup'); g1.label = 'Built-in';
+  for (const k in POSE_PRESETS){
+    const o = document.createElement('option'); o.value = 'b:' + k; o.textContent = POSE_PRESETS[k].label; g1.appendChild(o);
+  }
+  sel.appendChild(g1);
+  const names = Object.keys(userPoses);
+  if (names.length){
+    const g2 = document.createElement('optgroup'); g2.label = 'Saved';
+    for (const n of names){ const o = document.createElement('option'); o.value = 'u:' + n; o.textContent = n; g2.appendChild(o); }
+    sel.appendChild(g2);
+  }
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  syncDelPoseBtn();
+}
+function syncDelPoseBtn(){
+  const v = document.getElementById('sel-preset').value;
+  document.getElementById('btn-del-pose').disabled = !v.startsWith('u:');
+}
+const MIRROR_SWAP = { sh_l:'sh_r', sh_r:'sh_l', el_l:'el_r', el_r:'el_l', hip_l:'hip_r', hip_r:'hip_l', knee_l:'knee_r', knee_r:'knee_l' };
+function duplicatePuppet(){
+  const p = state.active; if (!p) return;
+  pushHistory(snapshot());
+  const np = makePuppet(); puppets.push(np);
+  np.orientation = p.orientation; np.rotY = p.rotY; np.height = p.height; np.lift = p.lift;
+  np.pos.set(THREE.MathUtils.clamp(p.pos.x + 0.45, -2.4, 2.4), p.pos.y);
+  for (const k in p.pose) np.pose[k] = [p.pose[k][0], p.pose[k][1], p.pose[k][2]];
+  applyPose(np); rootSetPos(np); makeRing(np); select(np);
+}
+function mirrorPuppet(){
+  const p = state.active; if (!p) return;
+  pushHistory(snapshot());
+  p.pos.x = -p.pos.x;
+  p.rotY = -p.rotY;
+  const mirrored = {};
+  for (const k in p.pose){
+    const src = p.pose[MIRROR_SWAP[k] || k];
+    mirrored[k] = [src[0], -src[1], -src[2]];
+  }
+  p.pose = mirrored;
+  applyPose(p); rootSetPos(p); syncAll();
+}
+
+// ------- per-joint sliders -------
+const JOINT_LABELS = { hip:'Torso', neck:'Neck', sh_l:'Shoulder L', sh_r:'Shoulder R', el_l:'Elbow L', el_r:'Elbow R', hip_l:'Hip L', hip_r:'Hip R', knee_l:'Knee L', knee_r:'Knee R' };
+const AXIS_LABELS = { x:'Bend', y:'Twist', z:'Tilt' };
+const AXIS_IDX = { x:0, y:1, z:2 };
+let selJoint = 'hip'; // default: first item in the list (Torso)
+function buildJointSelect(){
+  const sel = document.getElementById('sel-joint');
+  sel.innerHTML = '';
+  for (const k in JOINT_LABELS){
+    const o = document.createElement('option'); o.value = k; o.textContent = JOINT_LABELS[k]; sel.appendChild(o);
+  }
+  sel.value = selJoint;
+}
+function buildJointSliders(){
+  const wrap = document.getElementById('joint-sliders'); wrap.innerHTML = '';
+  const c = JMAP[selJoint];
+  if (!c) return;
+  for (const ax of ['x','y','z']){
+    if (!c[ax]) continue;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:6px;align-items:center;margin-top:6px';
+    const lab = document.createElement('label'); lab.textContent = AXIS_LABELS[ax]; lab.style.minWidth = '30px';
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.style.cssText = 'flex:1'; inp.dataset.axis = ax;
+    inp.min = THREE.MathUtils.radToDeg(c[ax].min).toFixed(0);
+    inp.max = THREE.MathUtils.radToDeg(c[ax].max).toFixed(0);
+    inp.step = '1';
+    const val = document.createElement('small');
+    val.style.cssText = 'color:#7f8898;width:40px;text-align:right';
+    inp.addEventListener('input', () => {
+      const pp = state.active; if (!pp || !pp.pose[selJoint]) return;
+      pp.pose[selJoint][AXIS_IDX[ax]] = THREE.MathUtils.degToRad(parseFloat(inp.value) || 0);
+      applyPose(pp); syncAll();
+    });
+    row.append(lab, inp, val);
+    wrap.appendChild(row);
+  }
+  updateJointSliders();
+}
+function updateJointSliders(){
+  const p = state.active;
+  const wrap = document.getElementById('joint-sliders');
+  if (!p || !p.pose[selJoint] || !wrap.children.length) return;
+  for (const row of wrap.children){
+    const inp = row.querySelector('input'); if (!inp) continue;
+    const deg = THREE.MathUtils.radToDeg(p.pose[selJoint][AXIS_IDX[inp.dataset.axis]]);
+    inp.value = Math.round(deg);
+    const val = row.querySelector('small');
+    if (val) val.textContent = Math.round(deg) + '°';
+  }
 }
 
 // ------- interactions -------
@@ -609,61 +934,79 @@ const FLOOR_PLANE = new THREE.Plane(new THREE.Vector3(0,1,0), -FLOOR);
 const worldPoint = new THREE.Vector3();
 
 function setPointer(e){ pointer.x = (e.clientX/innerWidth)*2-1; pointer.y = -(e.clientY/innerHeight)*2+1; }
+function nearestHit(list){
+  let best = null;
+  for (const o of list){
+    const h = ray.intersectObject(o, false)[0];
+    if (h && (!best || h.distance < best.distance)) best = h;
+  }
+  return best;
+}
 function hitHandle(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
-  for (const p of puppets){ const h = ray.intersectObjects(p.handles, false)[0]; if (h) return h; }
-  return null;
+  const all = [];
+  for (const p of puppets) all.push(...p.handles);
+  return nearestHit(all);
 }
 function hitBody(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
-  for (const p of puppets){ const h = ray.intersectObjects(p.bodyMeshes, false)[0]; if (h) return { puppet: p, point: h.point }; }
-  return null;
+  const all = [];
+  for (const p of puppets) all.push(...p.bodyMeshes);
+  const h = nearestHit(all);
+  return h ? { puppet: h.object.userData.puppet, point: h.point } : null;
 }
 
 function hitPuppetRing(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
+  let best = null;
   for (const p of puppets){
     if (!p.ring || !p.ring.visible) continue;
     const h = ray.intersectObject(p.ring, false)[0];
-    if (h) return { puppet: p, point: h.point };
+    if (h && (!best || h.distance < best.h.distance)) best = { h, puppet: p };
   }
-  return null;
+  return best ? { puppet: best.puppet, point: best.h.point } : null;
 }
 function hitBlockGrip(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
+  let best = null;
   for (const b of blocks){
     if (!b.grip) continue;
     const h = ray.intersectObject(b.grip, false)[0];
-    if (h) return { block: b, point: h.point };
+    if (h && (!best || h.distance < best.h.distance)) best = { h, b };
   }
-  return null;
+  return best ? { block: best.b, point: best.h.point } : null;
 }
 function hitBlockRing(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
+  let best = null;
   for (const b of blocks){
     if (!b.ring) continue;
     const h = ray.intersectObject(b.ring, false)[0];
-    if (h) return { block: b, point: h.point };
+    if (h && (!best || h.distance < best.h.distance)) best = { h, b };
   }
-  return null;
+  return best ? { block: best.b, point: best.h.point } : null;
 }
 function hitBlockBody(e){
   setPointer(e); ray.setFromCamera(pointer, camera);
+  let best = null;
   for (const b of blocks){
     const h = ray.intersectObject(b.mesh, false)[0];
-    if (h) return { block: b, point: h.point };
+    if (h && (!best || h.distance < best.h.distance)) best = { h, b };
   }
-  return null;
+  return best ? { block: best.b, point: best.h.point } : null;
 }
 let poseDrag = null, moveDrag = null, rotDrag = null, liftDrag = null;
+let pendingDragSnap = null;
 
 document.addEventListener('pointerdown', (e)=>{
+  const preSnap = snapshot();
   const h = hitHandle(e);
   if (h){
     e.stopPropagation(); e.preventDefault();
     controls.enabled = false;
     const p = h.object.userData.puppet;
     select(p);
+    pendingDragSnap = preSnap;
     poseDrag = { puppet: p, name: h.object.userData.joint, y0: e.clientY, x0: e.clientX,
                  rx0: p.joints[h.object.userData.joint].rotation.x,
                  ry0: p.joints[h.object.userData.joint].rotation.y,
@@ -676,6 +1019,7 @@ document.addEventListener('pointerdown', (e)=>{
     controls.enabled = false;
     const b = gg.block;
     activeBlock = b; select(null);
+    pendingDragSnap = preSnap;
     liftDrag = { block: b, y0: e.clientY, l0: b.lift };
     return;
   }
@@ -685,6 +1029,7 @@ document.addEventListener('pointerdown', (e)=>{
     controls.enabled = false;
     const p = pr.puppet;
     select(p); setTab('person');
+    pendingDragSnap = preSnap;
     rotDrag = { puppet: p, x0: e.clientX, r0: p.rotY };
     return;
   }
@@ -695,6 +1040,7 @@ document.addEventListener('pointerdown', (e)=>{
     const b = br.block;
     activeBlock = b; select(null);
     setTab('block');
+    pendingDragSnap = preSnap;
     rotDrag = { block: b, x0: e.clientX, r0: b.rotY };
     return;
   }
@@ -711,6 +1057,7 @@ document.addEventListener('pointerdown', (e)=>{
     const rightGround = new THREE.Vector3(camRight.x, 0, camRight.z).normalize();
     const d = camera.position.distanceTo(bb.point);
     const wpp = (2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov/2))) / renderer.domElement.clientHeight;
+    pendingDragSnap = preSnap;
     moveDrag = { block: b, sx: b.pos.x, sz: b.pos.y, wpp, fwdGround, rightGround, y0: e.clientY, x0: e.clientX };
     return;
   }
@@ -726,6 +1073,7 @@ document.addEventListener('pointerdown', (e)=>{
     const rightGround = new THREE.Vector3(camRight.x, 0, camRight.z).normalize();
     const d = camera.position.distanceTo(bh.point);
     const wpp = (2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov/2))) / renderer.domElement.clientHeight;
+    pendingDragSnap = preSnap;
     moveDrag = { puppet: hp, sx: hp.pos.x, sz: hp.pos.y, wpp, fwdGround, rightGround, y0: e.clientY, x0: e.clientX };
   }
 }, true);
@@ -778,6 +1126,8 @@ document.addEventListener('pointermove', (e)=>{
 });
 
 function endInteract(){
+  if (pendingDragSnap !== null && pendingDragSnap !== snapshot()) pushHistory(pendingDragSnap);
+  pendingDragSnap = null;
   poseDrag = null; moveDrag = null; rotDrag = null; liftDrag = null;
   controls.enabled = true;
   document.body.style.cursor = '';
@@ -793,8 +1143,46 @@ function setBg(mode){
   if (mode === 'transparent'){ scene.background = null; renderer.setClearColor(0x000000, 0); }
   else { scene.background = new THREE.Color(BG[mode]); renderer.setClearColor(0x000000, 0); }
   scene.fog = mode === 'transparent' ? null : new THREE.Fog(bgFogColor(mode), 9, 18);
+  if (refActive) scene.background = null; // keep the reference backdrop visible
 }
 function bgFogColor(mode){ return mode === 'light' ? 0xe5e8ec : 0x1a1d21; }
+
+// ------- reference image (semi-transparent viewport backdrop) -------
+let refActive = false, refImg = null;
+const fileRef = document.getElementById('file-ref');
+const refRemove = document.getElementById('btn-ref-remove');
+const refOpacity = document.getElementById('sl-ref-opacity');
+const refOpacityVal = document.getElementById('ref-opacity-val');
+function refApplyOpacity(){
+  refImg.style.opacity = (refOpacity.value / 100).toFixed(2);
+  refOpacityVal.textContent = refOpacity.value + '%';
+}
+function refShow(on){
+  refActive = on;
+  refImg.style.display = on ? 'block' : 'none';
+  refRemove.disabled = !on;
+  refOpacity.disabled = !on;
+  if (on){ scene.background = null; }
+  else setBg(state.bg);
+}
+function refInit(){
+  refImg = document.createElement('img');
+  refImg.alt = '';
+  refImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none';
+  app.prepend(refImg);
+  document.getElementById('btn-ref-load').addEventListener('click', () => fileRef.click());
+  fileRef.addEventListener('change', () => {
+    const f = fileRef.files && fileRef.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { refImg.src = rd.result; refShow(true); refApplyOpacity(); };
+    rd.readAsDataURL(f);
+    fileRef.value = '';
+  });
+  refRemove.addEventListener('click', () => { refImg.removeAttribute('src'); refShow(false); });
+  refOpacity.addEventListener('input', refApplyOpacity);
+}
+refInit();
 const CAM_POS = {
   front: [0, 0.7, 5.4],
   top:   [0.01, 5.6, 0.01],
@@ -840,21 +1228,72 @@ document.getElementById('btn-stand').addEventListener('click', () => state.activ
 document.getElementById('btn-supine').addEventListener('click', () => state.active && setOrientation(state.active, 'supine'));
 document.getElementById('btn-prone').addEventListener('click', () => state.active && setOrientation(state.active, 'prone'));
 document.getElementById('btn-reset').addEventListener('click', () => state.active && resetPose(state.active));
+document.getElementById('btn-dup').addEventListener('click', duplicatePuppet);
+document.getElementById('btn-mirror').addEventListener('click', mirrorPuppet);
+document.getElementById('sel-joint').addEventListener('change', (e) => { selJoint = e.target.value; buildJointSliders(); });
+document.getElementById('sel-preset').addEventListener('change', (e) => {
+  const p = state.active; const v = e.target.value;
+  syncDelPoseBtn();
+  if (!p || !v) return;
+  if (v.startsWith('b:')){
+    const pr = POSE_PRESETS[v.slice(2)];
+    if (!pr) return;
+    pushHistory(snapshot());
+    // always set lift deterministically (default 0), or a previous preset's
+    // lift (e.g. kneeling) would sink the standing pose below the floor
+    applyPosePreset(p, pr.pose, (pr.liftK !== undefined ? pr.liftK : 0) * p.height);
+  } else if (v.startsWith('u:')){
+    const up = userPoses[v.slice(2)];
+    if (!up) return;
+    pushHistory(snapshot());
+    applyPosePreset(p, up.pose, up.lift);
+  }
+});
+document.getElementById('btn-save-pose').addEventListener('click', () => {
+  const p = state.active; if (!p) return;
+  const name = (prompt('Save pose as:', '') || '').trim();
+  if (!name) return;
+  if (userPoses[name] && !confirm('Pose "' + name + '" already exists. Overwrite?')) return;
+  userPoses[name] = { pose: JSON.parse(JSON.stringify(p.pose)), lift: p.lift };
+  persistUserPoses(); refreshPresetSelect();
+});
+document.getElementById('btn-del-pose').addEventListener('click', () => {
+  const v = document.getElementById('sel-preset').value;
+  if (!v.startsWith('u:')) return;
+  const name = v.slice(2);
+  if (!confirm('Delete saved pose "' + name + '"?')) return;
+  delete userPoses[name]; persistUserPoses(); refreshPresetSelect();
+});
 document.getElementById('btn-invert').addEventListener('click', () => {
   state.invert = !state.invert;
   document.getElementById('btn-invert').classList.toggle('active', state.invert);
 });
+document.getElementById('btn-undo').addEventListener('click', undo);
+document.getElementById('btn-redo').addEventListener('click', redo);
 document.getElementById('btn-grid').addEventListener('click', toggleGrid);
 document.getElementById('btn-spin').addEventListener('click', toggleSpin);
 document.getElementById('btn-front').addEventListener('click', () => setCam('front'));
 document.getElementById('btn-top').addEventListener('click', () => setCam('top'));
-document.getElementById('btn-reset-cam').addEventListener('click', () => setCam('default'));
+document.getElementById('btn-reset-cam').addEventListener('click', () => {
+  setCam('default');
+  // reset camera also restores the default FOV (38°) — Front/Top don't touch it
+  camera.fov = 38; camera.updateProjectionMatrix();
+  document.getElementById('sl-fov').value = 38;
+  document.getElementById('fov-val').textContent = '38°';
+  scheduleSave();
+});
 for (const id of ['sl-az','sl-el','sl-dist']){
   document.getElementById(id).addEventListener('input', setCamDirect);
 }
 controls.addEventListener('change', syncCameraSliders);
+document.getElementById('sl-fov').addEventListener('input', () => {
+  const v = THREE.MathUtils.clamp(parseFloat(document.getElementById('sl-fov').value) || 38, 20, 75);
+  camera.fov = v; camera.updateProjectionMatrix();
+  document.getElementById('fov-val').textContent = Math.round(v) + '°';
+  scheduleSave();
+});
 document.getElementById('sel-bg').addEventListener('change', (e) => setBg(e.target.value));
-document.getElementById('btn-export').addEventListener('click', () => {
+function exportPNG(mode){
   const r = parseFloat(document.getElementById('sel-ratio').value);
   const mp = parseFloat(document.getElementById('sl-mp').value || 4);
   const w = Math.round(Math.sqrt(mp * 1e6 * r) / 2) * 2;
@@ -862,16 +1301,58 @@ document.getElementById('btn-export').addEventListener('click', () => {
   for (const p of puppets){ p.ring && (p.ring.visible = false); p.marker && (p.marker.visible = false); }
   for (const b of blocks){ if (b.ring) b.ring.visible = false; if (b.grip) b.grip.visible = false; }
   for (const p of puppets) for (const hd of p.handles){
+    // joint spheres must render in depth/normal too, or limbs look detached;
+    // only the hip hoop (joint 'hip') stays hidden in every mode
     hd.visible = hd.userData.joint !== 'hip';
-    hd.material.color.set(0x6b7480);
+    if (mode === 'color') hd.material.color.set(0x6b7480);
+  }
+  // depth/normal: pure maps — no grid, no fog, no background
+  const gridWas = grid.visible;
+  const fogWas = scene.fog;
+  const bgWas = scene.background;
+  let clearAlpha = 0;
+  if (mode === 'depth' || mode === 'normal'){
+    grid.visible = false;
+    scene.fog = null;
+    scene.background = null;
+    if (mode === 'depth'){
+      const box = new THREE.Box3();
+      for (const p of puppets) box.expandByObject(p.root);
+      for (const b of blocks) box.expandByObject(b.mesh);
+      if (!box.isEmpty()){
+        let zmin = Infinity, zmax = -Infinity;
+        const v = new THREE.Vector3();
+        for (let i = 0; i < 8; i++){
+          v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(camera.matrixWorldInverse);
+          const z = -v.z;
+          if (z < zmin) zmin = z;
+          if (z > zmax) zmax = z;
+        }
+        const margin = (zmax - zmin) * 0.05 + 0.01;
+        DEPTH_MAT.uniforms.uNear.value = Math.max(0.01, zmin - margin);
+        DEPTH_MAT.uniforms.uFar.value = zmax + margin;
+      }
+      scene.overrideMaterial = DEPTH_MAT;
+      renderer.setClearColor(0x000000, 1); // far = black
+    } else {
+      scene.overrideMaterial = NORMAL_MAT;
+      renderer.setClearColor(0x8080ff, 1); // neutral normal background
+    }
   }
   renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
   renderer.render(scene, camera);
   const a = document.createElement('a');
-  a.href = renderer.domElement.toDataURL('image/png'); a.download = `poser-scene-${w}x${h}px.png`; a.click();
+  const tag = mode === 'color' ? 'scene' : mode;
+  a.href = renderer.domElement.toDataURL('image/png'); a.download = `poser-${tag}-${w}x${h}px.png`; a.click();
+  scene.overrideMaterial = null;
+  grid.visible = gridWas;
+  scene.fog = fogWas;
+  scene.background = bgWas;
+  renderer.setClearColor(0x000000, 0);
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   refreshRings();
-});
+}
+document.getElementById('btn-export').addEventListener('click', () => exportPNG(document.getElementById('sel-map').value));
 
 function syncHumanSliders(){
   const p = state.active; if (!p) return;
@@ -901,6 +1382,7 @@ document.getElementById('btn-add-block').addEventListener('click', addBlock);
 document.getElementById('btn-del-block').addEventListener('click', () => {
   const b = activeBlock || blocks[blocks.length - 1];
   if (!b) return;
+  pushHistory(snapshot());
   removeBlockRaw(b); syncAll();
 });
 document.getElementById('sel-block-color').addEventListener('input', e => {
@@ -941,7 +1423,7 @@ function saveScene(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       puppets: exportJson().puppets,
       blocks: exportJson().blocks,
-      camera: { az, el, dist },
+      camera: { az, el, dist, fov: camera.fov },
       autoRotate: controls.autoRotate,
       grid: grid.visible,
       bg: state.bg,
@@ -952,6 +1434,7 @@ function saveScene(){
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveScene, 300); }
 function syncAll(){
   refreshRings(); syncHumanSliders();
+  updateJointSliders();
   syncBlockChips();
   document.getElementById('tip').textContent = state.active ? ('Person ' + state.active.id + ' active') : 'No person';
   const chips = document.getElementById('chips');
@@ -971,15 +1454,10 @@ function syncAll(){
 function select(p){ state.active = p; syncAll(); }
 
 function resetAll(){
+  pushHistory(snapshot());
   while (blocks.length) removeBlockRaw(blocks[0]);
   activeBlock = null;
-  while (puppets.length > 1){
-    const p = puppets[puppets.length - 1];
-    scene.remove(p.root);
-    if (p.ring) scene.remove(p.ring);
-    if (p.marker) scene.remove(p.marker);
-    puppets.pop();
-  }
+  while (puppets.length > 1) removePuppetRaw(puppets[puppets.length - 1]);
   for (const p of puppets){
     p.orientation = 'stand'; p.rotY = 0; p.height = 1; p.lift = 0; p.pos.set(0,0);
     for (const k in p.pose) p.pose[k] = [0,0,0];
@@ -1013,6 +1491,12 @@ function loadInitialScene(){
       document.getElementById('sl-az').value = st.camera.az;
       document.getElementById('sl-el').value = st.camera.el;
       document.getElementById('sl-dist').value = st.camera.dist;
+      if (st.camera.fov){
+        const f = THREE.MathUtils.clamp(+st.camera.fov || 38, 20, 75);
+        camera.fov = f; camera.updateProjectionMatrix();
+        document.getElementById('sl-fov').value = f;
+        document.getElementById('fov-val').textContent = Math.round(f) + '°';
+      }
       setCamDirect();
     }
     if (st.bg){ document.getElementById('sel-bg').value = st.bg; setBg(st.bg); }
@@ -1030,9 +1514,101 @@ function closeLicense(){ licOverlay.classList.remove('open'); licOverlay.setAttr
 document.getElementById('lic-open').addEventListener('click', (e) => { e.preventDefault(); openLicense(); });
 document.getElementById('lic-close').addEventListener('click', closeLicense);
 licOverlay.addEventListener('click', (e) => { if (e.target === licOverlay) closeLicense(); });
+let nudgeSnapTimer = null;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && licOverlay.classList.contains('open')) closeLicense(); });
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'y'){ e.preventDefault(); redo(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace'){ if (state.active){ e.preventDefault(); removePuppet(); } }
+  else if (k === 'tab'){ e.preventDefault(); if (puppets.length > 1){ const i = puppets.indexOf(state.active); select(puppets[(i + 1) % puppets.length]); } }
+  else if (k === 'g'){ toggleGrid(); }
+  else if (k.indexOf('arrow') === 0){
+    e.preventDefault();
+    const tgt = state.active || activeBlock;
+    if (!tgt) return;
+    const step = e.shiftKey ? 0.25 : 0.05;
+    const dx = (k === 'arrowright' ? step : 0) - (k === 'arrowleft' ? step : 0);
+    const dz = (k === 'arrowdown' ? step : 0) - (k === 'arrowup' ? step : 0);
+    if (pendingSnap === null) pendingSnap = snapshot();
+    tgt.pos.x += dx; tgt.pos.y += dz;
+    if (tgt === state.active) rootSetPos(tgt); else applyBlock(tgt);
+    syncAll(); scheduleSave();
+    clearTimeout(nudgeSnapTimer);
+    nudgeSnapTimer = setTimeout(() => { if (pendingSnap !== null){ if (pendingSnap !== snapshot()) pushHistory(pendingSnap); pendingSnap = null; } }, 700);
+  }
+});
 document.getElementById('btn-hud-toggle').addEventListener('click', () => { document.getElementById('hud').classList.add('open'); document.getElementById('btn-hud-toggle').classList.add('hidden'); });
 document.getElementById('hud-close').addEventListener('click', () => { document.getElementById('hud').classList.remove('open'); document.getElementById('btn-hud-toggle').classList.remove('hidden'); });
+// ------- collapsible HUD sections -------
+const COLLAPSE_KEY = 'poser-collapsed-v1';
+function initCollapsibleSections(){
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || '[]'); } catch (e) {}
+  const collapsed = new Set(Array.isArray(saved) ? saved : []);
+  for (const sec of document.querySelectorAll('#hud .section')){
+    const h = sec.querySelector('h2');
+    if (!h) continue;
+    const key = h.textContent.trim();
+    if (collapsed.has(key)) sec.classList.add('collapsed');
+    h.addEventListener('click', () => {
+      sec.classList.toggle('collapsed');
+      const cur = [...document.querySelectorAll('#hud .section.collapsed h2')].map(x => x.textContent.trim());
+      try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(cur)); } catch (e) {}
+    });
+  }
+}
+updateHistoryButtons();
+initCollapsibleSections();
+// ------- export controls: one copy, top toolbar on desktop / HUD on mobile -------
+const exportCtrlEl = document.getElementById('export-ctrl');
+const mqMobile = matchMedia('(max-width:640px)');
+function placeExportCtrl(){
+  (mqMobile.matches ? document.getElementById('exp-hud-slot') : document.getElementById('topbar')).appendChild(exportCtrlEl);
+}
+mqMobile.addEventListener('change', placeExportCtrl);
+placeExportCtrl();
+// ------- unified hover tooltips: replace native title everywhere -------
+const uiTip = document.createElement('div');
+uiTip.id = 'ui-tip';
+document.body.appendChild(uiTip);
+let tipFor = null;
+let tipHideTimer = 0;
+function showTip(el){
+  clearTimeout(tipHideTimer);
+  tipFor = el;
+  uiTip.textContent = el.dataset.tip || el.title || '';
+  uiTip.classList.add('on');
+  const r = el.getBoundingClientRect();
+  const tw = uiTip.offsetWidth, th = uiTip.offsetHeight;
+  let top = r.top - th - 8;
+  if (top < 8) top = r.bottom + 8;
+  uiTip.style.left = Math.min(Math.max(r.left + r.width / 2 - tw / 2, 8), innerWidth - tw - 8) + 'px';
+  uiTip.style.top = top + 'px';
+}
+function hideTip(){ tipFor = null; uiTip.classList.remove('on'); }
+function scheduleHide(){ clearTimeout(tipHideTimer); tipHideTimer = setTimeout(hideTip, 90); }
+document.querySelectorAll('[title]').forEach(el => { el.dataset.tip = el.title; el.removeAttribute('title'); });
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest && e.target.closest('[data-tip],[title]');
+  if (!el){ if (tipFor) scheduleHide(); return; }
+  if (el === tipFor) return;
+  if (el.hasAttribute('title')){ el.dataset.tip = el.title; el.removeAttribute('title'); }
+  showTip(el);
+});
+document.addEventListener('mouseout', e => {
+  if (!tipFor) return;
+  if (e.relatedTarget && tipFor.contains(e.relatedTarget)) return;
+  scheduleHide();
+});
+addEventListener('scroll', hideTip, true);
+addEventListener('wheel', hideTip, { passive: true });
+addEventListener('resize', hideTip);
+refreshPresetSelect();
+buildJointSelect();
+buildJointSliders();
 if (!loadInitialScene()){
   addPuppet(); setBg('dark'); controls.autoRotate = false; refreshRings();
 }
@@ -1042,6 +1618,38 @@ window.addEventListener('resize', () => {
 });
 function loop(){ requestAnimationFrame(loop); if (!poseDrag && !moveDrag) controls.update(); renderer.render(scene, camera); }
 loop();
+
+// ---- auto-update: reload the page silently when a new version is published ----
+// The scene is auto-saved to localStorage, so a reload loses nothing.
+(function autoUpdate(){
+  const modEl = document.querySelector('script[type="module"]');
+  if (!modEl || location.protocol === 'file:') return;
+  const hashStr = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h; };
+  let knownHash = hashStr(modEl.textContent);
+  let checking = false;
+  async function check(){
+    if (checking || document.visibilityState === 'hidden') return;
+    checking = true;
+    try {
+      const res = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const text = await res.text();
+      const m = text.match(/<script type="module">([\s\S]*?)<\/script>/);
+      if (!m) return;
+      const remoteHash = hashStr(m[1]);
+      if (remoteHash === knownHash) return;
+      knownHash = remoteHash; // if the server keeps serving old bytes, don't loop
+      const t = document.createElement('div');
+      t.textContent = 'New version available — reloading…';
+      t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22262c;color:#e8e8e8;border:1px solid #3a4150;border-radius:8px;padding:8px 14px;font:12px system-ui,sans-serif;z-index:10000';
+      document.body.appendChild(t);
+      setTimeout(() => location.reload(), 800);
+    } catch (e) { /* offline or blocked: stay on the current version */ }
+    finally { checking = false; }
+  }
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+})();
 </script>
 </body>
 </html>
