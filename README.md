@@ -106,7 +106,7 @@ Keyboard:
 
 - Figures are stylized markers, not photoreal geometry — use the export as a composition reference.
 - The tool does not generate imagery itself; it produces references that downstream tools (e.g. ComfyUI) can consume.
-- The scene is automatically saved to localStorage and restored on reload; the page also reloads itself silently when a new version is published.
+- The scene is automatically saved to localStorage and restored on reload; after a new version is published, pick it up with a manual hard reload (Ctrl+F5)
 
 ## Copyright
 

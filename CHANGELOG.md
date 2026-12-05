@@ -2,6 +2,13 @@
 
 All notable changes to Poser, relative to the previous single-file release.
 
+## [1.1.1] - 2026-12-05
+
+### Removed
+
+- **Auto-update** (silent self-reload when the published module hash changes): unreliable in the field — repeated reloads were observed even when the loaded page was already current, and the root cause could not be confirmed. Updating is now fully manual: hard reload (Ctrl+F5) after a new publish.
+- Scene auto-save to localStorage and the CDN watchdog are unaffected: after a manual reload the scene is restored exactly as before
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
