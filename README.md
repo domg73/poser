@@ -107,6 +107,7 @@ Keyboard:
 - Figures are stylized markers, not photoreal geometry — use the export as a composition reference.
 - The tool does not generate imagery itself; it produces references that downstream tools (e.g. ComfyUI) can consume.
 - The scene is automatically saved to localStorage and restored on reload; after a new version is published, pick it up with a manual hard reload (Ctrl+F5)
+- **Disclaimer:** This is an independent open-source utility and is not affiliated with, endorsed by, or associated with Poser or Bondware, Inc. (`posersoftware.com`).
 
 ## Copyright
 
